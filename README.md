@@ -1,5 +1,7 @@
 # Operandai design system
 
+**Style guide:** https://tedunruh.github.io/operandai-design-system/ (rebuilt automatically on every push to `main`)
+
 These are tokens and Svelte 5 components built from the **Design System** page of the CRAFT Figma file. The Figma page is the source of truth, and this repo is its code twin.
 
 Everything is namespaced with **`oai`**. That covers CSS variables (`--oai-color-bg`), component classes (`.oai-button`) and Tailwind utilities (`bg-oai-bg`), so nothing clashes with Skeleton, Tailwind or app styles.
