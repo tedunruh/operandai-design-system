@@ -1,0 +1,49 @@
+{
+  "$description": "Typography tokens. Mirrors the Figma collection \"Typography\" (CRAFT file). Pulled from the HIOps stylesheet, which uses Tailwind defaults. Text styles are named after the Tailwind classes.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], "$description": "Tailwind font-sans. Renders as SF Pro on Mac, Segoe UI on Windows." },
+      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"], "$description": "Tailwind font-mono. Figma uses IBM Plex Mono as a stand-in because SF Mono isn't available there." }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "normal": { "$value": 400, "$description": ".font-normal" },
+      "medium": { "$value": 500, "$description": ".font-medium" },
+      "semibold": { "$value": 600, "$description": ".font-semibold" },
+      "bold": { "$value": 700, "$description": ".font-bold" }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": { "$value": "12px", "$description": ".text-xs: 0.75rem" },
+      "sm": { "$value": "14px", "$description": ".text-sm: 0.875rem" },
+      "base": { "$value": "16px", "$description": ".text-base: 1rem" },
+      "lg": { "$value": "18px", "$description": ".text-lg: 1.125rem" },
+      "xl": { "$value": "20px", "$description": ".text-xl: 1.25rem" },
+      "2xl": { "$value": "24px", "$description": ".text-2xl: 1.5rem" },
+      "3xl": { "$value": "30px", "$description": ".text-3xl: 1.875rem" },
+      "4xl": { "$value": "36px", "$description": ".text-4xl: 2.25rem" },
+      "5xl": { "$value": "48px", "$description": ".text-5xl: 3rem" },
+      "6xl": { "$value": "60px", "$description": ".text-6xl: 3.75rem" },
+      "9px": { "$value": "9px", "$description": "One-off .text-[9px] used in the app; no line-height set, inherits 1.5." },
+      "10px": { "$value": "10px", "$description": "One-off .text-[10px]; inherits line-height 1.5." },
+      "11px": { "$value": "11px", "$description": "One-off .text-[11px]; inherits line-height 1.5." },
+      "12px": { "$value": "12px", "$description": "One-off .text-[12px]; inherits line-height 1.5." },
+      "13px": { "$value": "13px", "$description": "One-off .text-[13px]; inherits line-height 1.5. Used for nav children and dense rows." }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "xs": { "$value": "16px", "$description": ".text-xs line-height: 1rem" },
+      "sm": { "$value": "20px", "$description": ".text-sm line-height: 1.25rem" },
+      "base": { "$value": "24px", "$description": ".text-base line-height: 1.5rem" },
+      "lg": { "$value": "28px", "$description": ".text-lg line-height: 1.75rem" },
+      "xl": { "$value": "28px", "$description": ".text-xl line-height: 1.75rem" },
+      "2xl": { "$value": "32px", "$description": ".text-2xl line-height: 2rem" },
+      "3xl": { "$value": "36px", "$description": ".text-3xl line-height: 2.25rem" },
+      "4xl": { "$value": "40px", "$description": ".text-4xl line-height: 2.5rem" },
+      "5xl": { "$value": "48px", "$description": ".text-5xl line-height: 3rem" },
+      "6xl": { "$value": "60px", "$description": ".text-6xl line-height: 3.75rem" },
+      "inherit": { "$value": "1.5", "$type": "number", "$description": "html default; used by the one-off pixel sizes." }
+    }
+  }
+}

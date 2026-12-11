@@ -1,0 +1,10 @@
+{
+  "$description": "Corner radius. Mirrors the radius variables in \"Bits UI · HIOps\". Spacing has no tokens in Figma: components use the Tailwind 4px scale (2, 4, 6, 8, 10, 12, 16, 20, 24, 32).",
+  "radius": {
+    "$type": "dimension",
+    "input": { "$value": "9px", "$description": "Buttons, icon buttons, inputs, selects, nav items, global search." },
+    "small": { "$value": "10px", "$description": "Small containers such as option rows and search results." },
+    "card": { "$value": "16px", "$description": "Cards, popovers and dialogs." },
+    "full": { "$value": "999px", "$description": "Pills: default badges, filter chips, avatars. Used in components; not yet a Figma variable." }
+  }
+}

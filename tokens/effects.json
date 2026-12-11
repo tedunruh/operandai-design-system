@@ -1,0 +1,14 @@
+{
+  "$description": "Shadows as used on the Figma components. Not Figma variables (Figma has no shadow variables); taken from the component effects.",
+  "shadow": {
+    "$type": "shadow",
+    "control": { "$value": "0 1px 0 0 #0000000a", "$description": "Primary button and avatar lift." },
+    "field": { "$value": "0 1px 0 1px #00000008", "$description": "Inputs, selects, outline icon buttons." },
+    "ghost": { "$value": "inset 0 0 0 0 #0000000a", "$description": "Ghost button and ghost icon button (effectively flat)." },
+    "card": { "$value": "0 1px 3px 0 #0000000f", "$description": "Process card." },
+    "popover": { "$value": "0 4px 16px 0 #00000014", "$description": "Nav popover." },
+    "sheet": { "$value": "4px 4px 24px 0 #0000000f, 0 1px 2px 0 #0000000a", "$description": "Composer question sheet." },
+    "dialog": { "$value": "0 24px 60px 0 #1717173d", "$description": "Global search dialog." },
+    "focus": { "$value": "0 0 0 3px #0000001a", "$description": "Focus ring on inputs and selects." }
+  }
+}

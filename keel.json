@@ -1,0 +1,39 @@
+{
+  "$schema": "./scripts/keel.schema.json",
+  "product": "Operandai",
+  "version": "0.1.0",
+  "note": "The Keel: the story every token and component traces back to. Change it on purpose, out loud and together, through a pull request the client approves. Tokens point at these principles by id in $extensions.keel.",
+  "throughline": "Improve each module's key flows while refining one shared design system, so HIOps, Process Designer and Analytics feel like one product.",
+  "principles": [
+    {
+      "id": "K1-one-system",
+      "title": "One system across modules",
+      "statement": "The three modules were built separately and drifted apart. Every module draws from the same tokens and components, so a person moving between them sees one product."
+    },
+    {
+      "id": "K2-surface-model",
+      "title": "Surfaces say who acts",
+      "statement": "Background surfaces hold information and context. White card surfaces are where a person takes action. Aqua/green highlights are what the agent surfaces as important to you."
+    },
+    {
+      "id": "K3-status-colour",
+      "title": "Status colour has one meaning",
+      "statement": "Blue means being worked on (Running, Claimed). Orange means a person is needed (Waiting, Unclaimed). Red means stopped by a problem. Green means finished or available. Grey means no longer relevant. Pick the status and the colour comes with it."
+    },
+    {
+      "id": "K4-not-colour-alone",
+      "title": "Never colour alone",
+      "statement": "Status is shown by shape and words as well as colour (WCAG 1.4.1). A status dot always has an accessible name and popover text."
+    },
+    {
+      "id": "K5-lead-the-next-step",
+      "title": "Lead the person to the next step",
+      "statement": "Usability is the core driver. The interface offers the next best action instead of making people go find it."
+    },
+    {
+      "id": "K6-neutral-foundation",
+      "title": "Neutral foundation, brand later",
+      "statement": "The foundation is neutral and pulled from the live HIOps stylesheet (Tailwind defaults). Brand direction from the pitch deck is not locked in yet, so no brand colour or logo is baked into the system."
+    }
+  ]
+}
