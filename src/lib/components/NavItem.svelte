@@ -35,8 +35,8 @@
   .oai-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px; border: 0; border-radius: var(--oai-radius-input);
     background: transparent; color: var(--oai-color-canvas); text-decoration: none; cursor: pointer; text-align: left;
     font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-medium); }
-  .oai-nav-item:hover { background: var(--oai-proposed-sidebar-hover); }
-  .active { background: var(--oai-proposed-sidebar-active); }
+  .oai-nav-item:hover { background: var(--oai-color-sidebar-hover); }
+  .active { background: var(--oai-color-sidebar-active); }
   .t-icon { width: 44px; height: 44px; justify-content: center; }
   .t-child { padding: 6px 12px 6px 44px; font-size: 13px; line-height: 1.5; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-muted-hover); }
   .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden;

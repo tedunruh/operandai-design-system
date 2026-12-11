@@ -30,7 +30,7 @@
     background: var(--oai-color-bg); border: 1px solid var(--oai-color-border); border-radius: 12px; box-shadow: var(--oai-shadow-card); }
   .content { display: flex; flex-direction: column; gap: 8px; }
   header { display: flex; align-items: center; gap: 12px; }
-  .eyebrow { flex: 1; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); color: var(--oai-proposed-card-eyebrow); text-transform: uppercase; }
+  .eyebrow { flex: 1; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-eyebrow); text-transform: uppercase; }
   .body { display: flex; flex-direction: column; gap: 4px; }
   h3, p { margin: 0; }
   h3 { font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); }

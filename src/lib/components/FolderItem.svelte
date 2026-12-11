@@ -20,8 +20,8 @@
   .oai-folder-item { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 8px 12px; border: 0; border-radius: 8px;
     background: transparent; cursor: pointer; text-align: left; color: var(--oai-color-fg-alt); }
   .l1 { padding-left: 32px; }
-  .oai-folder-item:hover { background: var(--oai-proposed-chip-hover); }
-  .active, .active:hover { background: var(--oai-proposed-chip-selected); }
+  .oai-folder-item:hover { background: var(--oai-color-hover-subtle); }
+  .active, .active:hover { background: var(--oai-color-selected); }
   .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-medium); }
   .count { font-size: 12px; line-height: 14px; font-weight: var(--oai-font-weight-medium); }

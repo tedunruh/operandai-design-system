@@ -34,11 +34,11 @@
   .warning { background: var(--oai-status-warning-bg); color: var(--oai-status-warning-fg); border-color: color-mix(in srgb, var(--oai-status-warning-fg) 20%, transparent); }
   .danger  { background: var(--oai-status-danger-bg);  color: var(--oai-status-danger-fg);  border-color: color-mix(in srgb, var(--oai-status-danger-fg) 20%, transparent); }
   .info    { background: var(--oai-status-info-bg);    color: var(--oai-status-info-fg);    border-color: color-mix(in srgb, var(--oai-status-info-fg) 20%, transparent); }
-  .agent   { background: var(--oai-proposed-agent-bg);  color: var(--oai-proposed-agent-fg); border-color: color-mix(in srgb, var(--oai-proposed-agent-accent) 20%, transparent); }
+  .agent   { background: var(--oai-color-agent-bg);  color: var(--oai-color-agent-fg); border-color: color-mix(in srgb, var(--oai-color-agent-accent) 20%, transparent); }
 
   .large.success { background: color-mix(in srgb, var(--oai-status-success-bg) 60%, transparent); }
   .large.warning { background: color-mix(in srgb, var(--oai-status-warning-bg) 60%, transparent); }
   .large.danger  { background: color-mix(in srgb, var(--oai-status-danger-bg) 60%, transparent); }
   .large.info    { background: color-mix(in srgb, var(--oai-status-info-bg) 60%, transparent); }
-  .large.agent   { background: var(--oai-proposed-agent-bg); }
+  .large.agent   { background: var(--oai-color-agent-bg); }
 </style>

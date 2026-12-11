@@ -13,7 +13,7 @@
   {#if status === 'running'}
     <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.25" fill="none" stroke="var(--oai-status-info-fg)" stroke-width="1.5" /><path d="M8 3a5 5 0 0 0 0 10Z" fill="var(--oai-status-info-fg)" /></svg>
   {:else if status === 'human-input'}
-    <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.75" fill="none" stroke="var(--oai-proposed-human-input)" stroke-width="1.5" /></svg>
+    <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.75" fill="none" stroke="var(--oai-status-warning-fg)" stroke-width="1.5" /></svg>
   {:else if status === 'done'}
     <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="var(--oai-status-success-fg)" /></svg>
   {:else}

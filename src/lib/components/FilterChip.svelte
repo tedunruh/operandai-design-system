@@ -19,7 +19,7 @@
   .sdefault { height: 29px; padding: 6px 12px; font-size: 14px; line-height: 17px; }
   .s40 { height: 40px; padding: 0 16px; gap: 8px; font-size: 15px; line-height: 18px; }
   .count { font-size: 12px; line-height: 14px; color: var(--oai-color-muted-fg); }
-  .oai-chip:hover:not(.selected) { background: var(--oai-proposed-chip-hover); }
-  .selected { background: var(--oai-proposed-chip-selected); color: var(--oai-color-primary); }
+  .oai-chip:hover:not(.selected) { background: var(--oai-color-hover-subtle); }
+  .selected { background: var(--oai-color-selected); color: var(--oai-color-primary); }
   .selected .count { color: var(--oai-color-primary); opacity: 0.7; }
 </style>

@@ -18,9 +18,9 @@
 
 <style>
   .oai-global-search { display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; padding: 11px 8px 11px 13px; cursor: pointer;
-    border-radius: var(--oai-radius-input); background: var(--oai-proposed-sidebar-search-bg); border: 1px solid var(--oai-proposed-sidebar-search-border);
-    color: var(--oai-proposed-sidebar-muted-fg); text-align: left; }
+    border-radius: var(--oai-radius-input); background: var(--oai-color-sidebar-search-bg); border: 1px solid var(--oai-color-sidebar-search-border);
+    color: var(--oai-color-sidebar-muted-fg); text-align: left; }
   .collapsed { width: 44px; padding: 12px; justify-content: center; background: transparent; border-color: transparent; color: var(--oai-color-canvas); }
   .ph { flex: 1; font-size: 13px; line-height: 1.5; }
-  kbd { font: inherit; font-size: 11px; line-height: 1.5; font-weight: var(--oai-font-weight-medium); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--oai-proposed-sidebar-search-border); }
+  kbd { font: inherit; font-size: 11px; line-height: 1.5; font-weight: var(--oai-font-weight-medium); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--oai-color-sidebar-search-border); }
 </style>

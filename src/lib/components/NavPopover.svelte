@@ -34,6 +34,6 @@
   .context { color: var(--oai-color-fg); white-space: nowrap; overflow: hidden; }
   .pill { display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px; border-radius: 16px; border: 1px solid transparent;
     font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
-  .pill.human-input { background: var(--oai-proposed-human-input-bg); border-color: color-mix(in srgb, var(--oai-proposed-human-input) 20%, transparent); }
+  .pill.human-input { background: var(--oai-status-warning-subtle); border-color: color-mix(in srgb, var(--oai-status-warning-fg) 20%, transparent); }
   .action :global(.oai-button) { width: 100%; }
 </style>

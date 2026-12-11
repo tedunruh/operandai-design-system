@@ -1,43 +1,498 @@
 {
-  "$description": "Colour tokens. Mirrors the Figma collection \"Bits UI · HIOps\" (CRAFT file) one-to-one. $value is the Light mode; $extensions.mode.dark is the Dark mode.",
+  "$description": "Colour tokens. Mirrors the Figma collection \"Bits UI · HIOps\" (CRAFT file) one-to-one; Figma code syntax is set to these same var(--oai-…) names. $value is the Light mode; $extensions.mode.dark is the Dark mode.",
   "color": {
     "$type": "color",
-    "bg": { "$value": "#ffffff", "$description": "Card and panel surface: where a person takes action.", "$extensions": { "mode": { "dark": "#1d2533" }, "keel": ["K2-surface-model"] } },
-    "canvas": { "$value": "#fafafa", "$description": "Page background behind cards: information and context.", "$extensions": { "mode": { "dark": "#171e2b" }, "keel": ["K2-surface-model"] } },
-    "fg": { "$value": "#171717", "$description": "Primary text and icons. Also the fill of the dark Primary button.", "$extensions": { "mode": { "dark": "#e5e7eb" } } },
-    "fg-alt": { "$value": "#525252", "$description": "Secondary text: descriptions, meta, timestamps.", "$extensions": { "mode": { "dark": "#a3aab8" } } },
-    "fg-subtle": { "$value": "#17171799", "$description": "Tertiary text, quieter than fg-alt.", "$extensions": { "mode": { "dark": "#e5e7eb99" } } },
-    "muted": { "$value": "#f4f4f5", "$description": "Quiet fill: Secondary button, neutral badge, hover on outline controls.", "$extensions": { "mode": { "dark": "#252e3d" } } },
-    "muted-hover": { "$value": "#e4e4e7", "$description": "Hover fill for muted and ghost controls.", "$extensions": { "mode": { "dark": "#2e3849" } } },
-    "muted-fg": { "$value": "#17171773", "$description": "Low-emphasis text: step descriptions, durations, helper text.", "$extensions": { "mode": { "dark": "#e5e7eb80" } } },
-    "placeholder": { "$value": "#17171766", "$description": "Placeholder text in inputs and selects.", "$extensions": { "mode": { "dark": "#e5e7eb66" } } },
-    "border": { "$value": "#18181b1a", "$description": "Default hairline border and row dividers.", "$extensions": { "mode": { "dark": "#ffffff14" } } },
-    "border-soft": { "$value": "#cbcbcbb2", "$description": "Soft border on cards, popovers, table rows and secondary buttons.", "$extensions": { "mode": { "dark": "#ffffff1a" } } },
-    "border-ghost": { "$value": "#cbcbcbe5", "$description": "Border on Ghost buttons.", "$extensions": { "mode": { "dark": "#ffffff1f" } } },
-    "border-strong": { "$value": "#222222", "$description": "Strong border: focus ring on tiles, default Secondary button.", "$extensions": { "mode": { "dark": "#e5e7eb80" } } },
-    "border-on-dark": { "$value": "#f5f5f51a", "$description": "Hairline on dark surfaces.", "$extensions": { "mode": { "dark": "#171e2b1a" } } },
-    "input-border": { "$value": "#18181b2b", "$description": "Input and select border, outline badge border.", "$extensions": { "mode": { "dark": "#ffffff24" } } },
-    "input-border-hover": { "$value": "#18181b66", "$description": "Input border on hover and focus.", "$extensions": { "mode": { "dark": "#ffffff47" } } },
-    "fg-inverse-border": { "$value": "#f5f5f52b", "$description": "Border on dark-filled controls (Dark icon button).", "$extensions": { "mode": { "dark": "#171e2b2b" } } },
-    "primary": { "$value": "#18181b", "$description": "Primary emphasis for text on light surfaces (table headers, selected chips).", "$extensions": { "mode": { "dark": "#e5e7eb" } } },
-    "primary-fg": { "$value": "#ffffff", "$description": "Text on primary fills.", "$extensions": { "mode": { "dark": "#171e2b" } } },
-    "on-dark": { "$value": "#ffffff", "$description": "Text and icons on dark fills (Primary and Destructive buttons, dark badge).", "$extensions": { "mode": { "dark": "#171e2b" } } },
-    "destructive": { "$value": "#f43f5e", "$description": "Destructive action fill and input error border.", "$extensions": { "mode": { "dark": "#f43f5e" } } },
-    "destructive-hover": { "$value": "#e11d48", "$description": "Destructive action hover.", "$extensions": { "mode": { "dark": "#fb7185" } } },
-    "track": { "$value": "#18181b1a", "$description": "Track behind progress and time bars.", "$extensions": { "mode": { "dark": "#ffffff1a" } } }
+    "bg": {
+      "$value": "#ffffff",
+      "$description": "Card and panel surface: where a person takes action.",
+      "$extensions": {
+        "mode": {
+          "dark": "#1d2533"
+        },
+        "keel": [
+          "K2-surface-model"
+        ]
+      }
+    },
+    "canvas": {
+      "$value": "#fafafa",
+      "$description": "Page background behind cards: information and context.",
+      "$extensions": {
+        "mode": {
+          "dark": "#171e2b"
+        },
+        "keel": [
+          "K2-surface-model"
+        ]
+      }
+    },
+    "fg": {
+      "$value": "#171717",
+      "$description": "Primary text and icons. Also the fill of the dark Primary button.",
+      "$extensions": {
+        "mode": {
+          "dark": "#e5e7eb"
+        }
+      }
+    },
+    "fg-alt": {
+      "$value": "#525252",
+      "$description": "Secondary text: descriptions, meta, timestamps.",
+      "$extensions": {
+        "mode": {
+          "dark": "#a3aab8"
+        }
+      }
+    },
+    "fg-subtle": {
+      "$value": "#17171799",
+      "$description": "Tertiary text, quieter than fg-alt.",
+      "$extensions": {
+        "mode": {
+          "dark": "#e5e7eb99"
+        }
+      }
+    },
+    "muted": {
+      "$value": "#f4f4f5",
+      "$description": "Quiet fill: Secondary button, neutral badge, hover on outline controls.",
+      "$extensions": {
+        "mode": {
+          "dark": "#252e3d"
+        }
+      }
+    },
+    "muted-hover": {
+      "$value": "#e4e4e7",
+      "$description": "Hover fill for muted and ghost controls.",
+      "$extensions": {
+        "mode": {
+          "dark": "#2e3849"
+        }
+      }
+    },
+    "muted-fg": {
+      "$value": "#17171773",
+      "$description": "Low-emphasis text: step descriptions, durations, helper text.",
+      "$extensions": {
+        "mode": {
+          "dark": "#e5e7eb80"
+        }
+      }
+    },
+    "placeholder": {
+      "$value": "#17171766",
+      "$description": "Placeholder text in inputs and selects.",
+      "$extensions": {
+        "mode": {
+          "dark": "#e5e7eb66"
+        }
+      }
+    },
+    "border": {
+      "$value": "#18181b1a",
+      "$description": "Default hairline border and row dividers.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff14"
+        }
+      }
+    },
+    "border-soft": {
+      "$value": "#cbcbcbb2",
+      "$description": "Soft border on cards, popovers, table rows and secondary buttons.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff1a"
+        }
+      }
+    },
+    "border-ghost": {
+      "$value": "#cbcbcbe5",
+      "$description": "Border on Ghost buttons.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff1f"
+        }
+      }
+    },
+    "border-strong": {
+      "$value": "#222222",
+      "$description": "Strong border: focus ring on tiles, default Secondary button.",
+      "$extensions": {
+        "mode": {
+          "dark": "#e5e7eb80"
+        }
+      }
+    },
+    "border-on-dark": {
+      "$value": "#f5f5f51a",
+      "$description": "Hairline on dark surfaces.",
+      "$extensions": {
+        "mode": {
+          "dark": "#171e2b1a"
+        }
+      }
+    },
+    "input-border": {
+      "$value": "#18181b2b",
+      "$description": "Input and select border, outline badge border.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff24"
+        }
+      }
+    },
+    "input-border-hover": {
+      "$value": "#18181b66",
+      "$description": "Input border on hover and focus.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff47"
+        }
+      }
+    },
+    "fg-inverse-border": {
+      "$value": "#f5f5f52b",
+      "$description": "Border on dark-filled controls (Dark icon button).",
+      "$extensions": {
+        "mode": {
+          "dark": "#171e2b2b"
+        }
+      }
+    },
+    "primary": {
+      "$value": "#18181b",
+      "$description": "Primary emphasis for text on light surfaces (table headers, selected chips).",
+      "$extensions": {
+        "mode": {
+          "dark": "#e5e7eb"
+        }
+      }
+    },
+    "primary-fg": {
+      "$value": "#ffffff",
+      "$description": "Text on primary fills.",
+      "$extensions": {
+        "mode": {
+          "dark": "#171e2b"
+        }
+      }
+    },
+    "on-dark": {
+      "$value": "#ffffff",
+      "$description": "Text and icons on dark fills (Primary and Destructive buttons, dark badge).",
+      "$extensions": {
+        "mode": {
+          "dark": "#171e2b"
+        }
+      }
+    },
+    "destructive": {
+      "$value": "#f43f5e",
+      "$description": "Destructive action fill and input error border.",
+      "$extensions": {
+        "mode": {
+          "dark": "#f43f5e"
+        }
+      }
+    },
+    "destructive-hover": {
+      "$value": "#e11d48",
+      "$description": "Destructive action hover.",
+      "$extensions": {
+        "mode": {
+          "dark": "#fb7185"
+        }
+      }
+    },
+    "track": {
+      "$value": "#18181b1a",
+      "$description": "Track behind progress and time bars.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff1a"
+        }
+      }
+    },
+    "agent-bg": {
+      "$value": "#e1f1f0",
+      "$description": "Agent surface: agent badge fill. Aqua = what the agent surfaces.",
+      "$extensions": {
+        "mode": {
+          "dark": "#0f2b29"
+        },
+        "keel": [
+          "K2-surface-model"
+        ],
+        "darkProvisional": true
+      }
+    },
+    "agent-fg": {
+      "$value": "#147a73",
+      "$description": "Agent text on agent-bg.",
+      "$extensions": {
+        "mode": {
+          "dark": "#5eead4"
+        },
+        "keel": [
+          "K2-surface-model"
+        ],
+        "darkProvisional": true
+      }
+    },
+    "agent-accent": {
+      "$value": "#169b92",
+      "$description": "Agent aqua accent: agent badge border (at 20%), initials avatar.",
+      "$extensions": {
+        "mode": {
+          "dark": "#169b92"
+        },
+        "keel": [
+          "K2-surface-model"
+        ]
+      }
+    },
+    "sidebar-bg": {
+      "$value": "#121316",
+      "$description": "Sidebar fill. Dark in both modes.",
+      "$extensions": {
+        "mode": {
+          "dark": "#121316"
+        }
+      }
+    },
+    "sidebar-hover": {
+      "$value": "#c5c5c51a",
+      "$description": "Nav item hover on the sidebar.",
+      "$extensions": {
+        "mode": {
+          "dark": "#c5c5c51a"
+        }
+      }
+    },
+    "sidebar-active": {
+      "$value": "#c5c5c533",
+      "$description": "Nav item active on the sidebar.",
+      "$extensions": {
+        "mode": {
+          "dark": "#c5c5c533"
+        }
+      }
+    },
+    "sidebar-search-bg": {
+      "$value": "#ffffff0f",
+      "$description": "Global search field on the sidebar.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff0f"
+        }
+      }
+    },
+    "sidebar-search-border": {
+      "$value": "#ffffff1f",
+      "$description": "Global search border and shortcut key outline.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff1f"
+        }
+      }
+    },
+    "sidebar-muted-fg": {
+      "$value": "#a1a1a6",
+      "$description": "Placeholder and shortcut text on the sidebar.",
+      "$extensions": {
+        "mode": {
+          "dark": "#a1a1a6"
+        }
+      }
+    },
+    "selected": {
+      "$value": "#cbcbcb4d",
+      "$description": "Selected filter chip, active folder row, summary tile fill.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff1a"
+        },
+        "darkProvisional": true
+      }
+    },
+    "hover-subtle": {
+      "$value": "#cbcbcb1a",
+      "$description": "Folder row and chip hover.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff0d"
+        },
+        "darkProvisional": true
+      }
+    },
+    "tile-hover": {
+      "$value": "#cbcbcb80",
+      "$description": "Summary tile hover.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff26"
+        },
+        "darkProvisional": true
+      }
+    },
+    "sheet-border": {
+      "$value": "#e7e7e3",
+      "$description": "Composer question sheet and option borders.",
+      "$extensions": {
+        "mode": {
+          "dark": "#ffffff1a"
+        },
+        "darkProvisional": true
+      }
+    },
+    "option-number-bg": {
+      "$value": "#f4f4f1",
+      "$description": "Numbered option circle in the Composer.",
+      "$extensions": {
+        "mode": {
+          "dark": "#252e3d"
+        },
+        "darkProvisional": true
+      }
+    },
+    "eyebrow": {
+      "$value": "#77766e",
+      "$description": "Eyebrow text on cards (e.g. VERSION 1).",
+      "$extensions": {
+        "mode": {
+          "dark": "#a3aab8"
+        },
+        "darkProvisional": true
+      }
+    }
   },
   "status": {
     "$type": "color",
     "$description": "Status colours. One meaning each (see keel K3).",
-    "info-bg": { "$value": "#e0f2fe", "$description": "Being worked on: Running, Claimed, active step.", "$extensions": { "mode": { "dark": "#0c2a3f" }, "keel": ["K3-status-colour"] } },
-    "info-fg": { "$value": "#0369a1", "$extensions": { "mode": { "dark": "#38bdf8" }, "keel": ["K3-status-colour"] } },
-    "warning-bg": { "$value": "#ffedd5", "$description": "A person is needed: Waiting on a person, Unclaimed.", "$extensions": { "mode": { "dark": "#3a2410" }, "keel": ["K3-status-colour"] } },
-    "warning-fg": { "$value": "#c2410c", "$extensions": { "mode": { "dark": "#fb923c" }, "keel": ["K3-status-colour"] } },
-    "danger-bg": { "$value": "#ffe4e6", "$description": "Stopped by a problem: Failed, Paused · action required.", "$extensions": { "mode": { "dark": "#3b111c" }, "keel": ["K3-status-colour"] } },
-    "danger-fg": { "$value": "#be123c", "$extensions": { "mode": { "dark": "#fb7185" }, "keel": ["K3-status-colour"] } },
-    "success-bg": { "$value": "#dcfce7", "$description": "Finished or available: Completed, Active, Done.", "$extensions": { "mode": { "dark": "#0f2e1f" }, "keel": ["K3-status-colour"] } },
-    "success-fg": { "$value": "#15803d", "$extensions": { "mode": { "dark": "#4ade80" }, "keel": ["K3-status-colour"] } },
-    "purple-bg": { "$value": "#faf5ff", "$description": "Meta tone for who started a run. Not a status.", "$extensions": { "mode": { "dark": "#3b0764" } } },
-    "purple-fg": { "$value": "#7e22ce", "$extensions": { "mode": { "dark": "#d8b4fe" } } }
+    "info-bg": {
+      "$value": "#e0f2fe",
+      "$description": "Being worked on: Running, Claimed, active step.",
+      "$extensions": {
+        "mode": {
+          "dark": "#0c2a3f"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "info-fg": {
+      "$value": "#0369a1",
+      "$extensions": {
+        "mode": {
+          "dark": "#38bdf8"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "warning-bg": {
+      "$value": "#ffedd5",
+      "$description": "A person is needed: Waiting on a person, Unclaimed.",
+      "$extensions": {
+        "mode": {
+          "dark": "#3a2410"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "warning-fg": {
+      "$value": "#af6300",
+      "$extensions": {
+        "mode": {
+          "dark": "#fb923c"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      },
+      "$description": "A person is needed. Amber (was #c2410c orange), matched to the Waiting on a person status dot."
+    },
+    "warning-subtle": {
+      "$value": "#fff7ec",
+      "$description": "Soft warning halo behind the Waiting on a person dot.",
+      "$extensions": {
+        "mode": {
+          "dark": "#3a2410"
+        },
+        "darkProvisional": true,
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "danger-bg": {
+      "$value": "#ffe4e6",
+      "$description": "Stopped by a problem: Failed, Paused · action required.",
+      "$extensions": {
+        "mode": {
+          "dark": "#3b111c"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "danger-fg": {
+      "$value": "#be123c",
+      "$extensions": {
+        "mode": {
+          "dark": "#fb7185"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "success-bg": {
+      "$value": "#dcfce7",
+      "$description": "Finished or available: Completed, Active, Done.",
+      "$extensions": {
+        "mode": {
+          "dark": "#0f2e1f"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "success-fg": {
+      "$value": "#15803d",
+      "$extensions": {
+        "mode": {
+          "dark": "#4ade80"
+        },
+        "keel": [
+          "K3-status-colour"
+        ]
+      }
+    },
+    "purple-bg": {
+      "$value": "#faf5ff",
+      "$description": "Meta tone for who started a run. Not a status.",
+      "$extensions": {
+        "mode": {
+          "dark": "#3b0764"
+        }
+      }
+    },
+    "purple-fg": {
+      "$value": "#7e22ce",
+      "$extensions": {
+        "mode": {
+          "dark": "#d8b4fe"
+        }
+      }
+    }
   }
 }

@@ -13,7 +13,6 @@ tokens/            DTCG JSON, one file per foundation
   typography.json  Figma collection "Typography" (Tailwind defaults from the HIOps stylesheet)
   radius.json      radius/input, radius/small, radius/card (+ full for pills)
   effects.json     Shadows as drawn on the components
-  proposed.json    Values used on components but NOT bound to a Figma variable yet (see below)
 scripts/build-tokens.mjs   tokens → src/lib/styles/tokens.css, theme.css, src/lib/tokens.json
 src/lib/components/        Svelte components, one per Figma component set
 src/lib/icons/icons.ts     Icons exported from the Icons frame
@@ -86,7 +85,8 @@ The App shell frames on the page (Collection · Runs, Collection · Process Cata
 
 ## Open items to settle in Figma
 
-- **Unbound values.** `tokens/proposed.json` lists every colour a component uses without a variable: agent aqua, human-input amber, the dark sidebar, chip/tile fills, Composer sheet colours. Each should become a Figma variable or switch to an existing one. They are prefixed `--oai-proposed-*`, so they're easy to find and remove.
+- **Dark values marked provisional.** The colours that used to be hand-typed on components are now real variables in Figma and in `color.json`: agent, sidebar, selected/hover fills, Composer sheet, eyebrow, and `status/warning-subtle`. Figma never had dark values for them, so the ones flagged `darkProvisional` are first guesses based on the nearest existing dark tokens. Confirm them when dark mode gets real attention.
+- **Warning is amber.** `status/warning-fg` is now `#af6300`, the colour of the Waiting on a person dot (it was `#c2410c`). Its dark value, `#fb923c`, is unchanged.
 - **Spacing.** There are no spacing variables in Figma. Components use the Tailwind 4px scale directly.
 - **Small inconsistencies, copied from Figma as they are.** Destructive Small is 40px tall, while the other small buttons are 36px; code uses 36px. Destructive and default Secondary buttons have a `border-strong` outline. Small Secondary buttons use `border-soft`.
 - **Logo.** There is no Operandai logo in the system. The Sidebar shows a plain `LOGO` placeholder until brand is settled (Keel K6).

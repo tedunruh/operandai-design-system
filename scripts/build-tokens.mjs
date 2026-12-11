@@ -24,7 +24,8 @@ function walk(node, path, inheritedType) {
       light: String(light),
       ...(dark !== undefined ? { dark: String(dark) } : {}),
       ...(node.$description ? { description: node.$description } : {}),
-      ...(node.$extensions?.keel ? { keel: node.$extensions.keel } : {})
+      ...(node.$extensions?.keel ? { keel: node.$extensions.keel } : {}),
+      ...(node.$extensions?.darkProvisional ? { darkProvisional: true } : {})
     };
     return;
   }

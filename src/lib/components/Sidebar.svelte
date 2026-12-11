@@ -27,13 +27,13 @@
 
 <style>
   .oai-sidebar { display: flex; flex-direction: column; gap: 24px; width: 252px; height: 100%; padding: 32px 6px;
-    background: var(--oai-proposed-sidebar-bg); border-right: 1px solid var(--oai-color-border); color: var(--oai-color-canvas); }
+    background: var(--oai-color-sidebar-bg); border-right: 1px solid var(--oai-color-border); color: var(--oai-color-canvas); }
   .collapsed { width: 72px; padding: 32px 12px; align-items: center; }
   .heading { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .logo { height: 44px; display: flex; align-items: center; padding: 0 12px; }
   .collapsed .logo { padding: 0; justify-content: center; }
-  .logo-placeholder { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border: 1px dashed var(--oai-proposed-sidebar-muted-fg);
-    border-radius: 6px; color: var(--oai-proposed-sidebar-muted-fg); font-size: 11px; font-weight: var(--oai-font-weight-semibold); letter-spacing: 0.05em; }
+  .logo-placeholder { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border: 1px dashed var(--oai-color-sidebar-muted-fg);
+    border-radius: 6px; color: var(--oai-color-sidebar-muted-fg); font-size: 11px; font-weight: var(--oai-font-weight-semibold); letter-spacing: 0.05em; }
   .views { display: flex; flex-direction: column; gap: 4px; width: 100%; }
   .section { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 2px; width: 100%; }
 </style>

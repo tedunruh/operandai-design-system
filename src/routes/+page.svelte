@@ -8,12 +8,11 @@
     Icon, icons, statusTone, type IconName, type Status
   } from '$lib';
 
-  type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[] };
+  type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[]; darkProvisional?: boolean };
   const all = tokens as Record<string, Tok>;
   const groups = [
     { title: 'Colour', prefix: 'color-', note: 'Figma collection "Bits UI · HIOps".' },
-    { title: 'Status', prefix: 'status-', note: 'One meaning per colour (Keel K3).' },
-    { title: 'Proposed', prefix: 'proposed-', note: 'Used on Figma components but not bound to a variable yet. Each should become a Figma variable or be swapped for an existing token.' }
+    { title: 'Status', prefix: 'status-', note: 'One meaning per colour (Keel K3).' }
   ];
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
@@ -62,7 +61,7 @@
             <div class="chip" style:background="var(--oai-{name})"></div>
             <div class="meta">
               <code>--oai-{name}</code>
-              <span class="mono">{t.light}{t.dark ? ` / ${t.dark}` : ''}</span>
+              <span class="mono">{t.light}{t.dark ? ` / ${t.dark}` : ''}{t.darkProvisional ? ' (dark provisional)' : ''}</span>
               {#if t.description}<span class="desc">{t.description}</span>{/if}
             </div>
           </div>

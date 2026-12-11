@@ -39,18 +39,18 @@
 
 <style>
   .oai-question-sheet { display: flex; flex-direction: column; gap: 4px; padding: 20px 16px 24px 20px; background: var(--oai-color-bg);
-    border: 1px solid var(--oai-proposed-sheet-border); border-radius: 20px; box-shadow: var(--oai-shadow-sheet); }
+    border: 1px solid var(--oai-color-sheet-border); border-radius: 20px; box-shadow: var(--oai-shadow-sheet); }
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
   h2 { flex: 1; margin: 0; font-size: var(--oai-font-size-2xl); line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
   .close { display: flex; padding: 4px; border: 0; background: transparent; color: var(--oai-color-fg-alt); cursor: pointer; border-radius: 6px; }
   .close:hover { background: var(--oai-color-muted); }
   .options { display: flex; flex-direction: column; gap: 4px; }
-  .option { display: flex; align-items: center; gap: 16px; padding: 12px; border: 1px solid var(--oai-proposed-sheet-border); border-radius: var(--oai-radius-small);
+  .option { display: flex; align-items: center; gap: 16px; padding: 12px; border: 1px solid var(--oai-color-sheet-border); border-radius: var(--oai-radius-small);
     background: transparent; cursor: pointer; text-align: left; }
   .option:hover { background: var(--oai-color-canvas); }
   .option.selected { border-color: var(--oai-color-border-strong); }
   .num { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 999px;
-    background: var(--oai-proposed-option-number-bg); color: var(--oai-color-primary); font-size: 14px; line-height: 20px; font-weight: var(--oai-font-weight-medium); }
+    background: var(--oai-color-option-number-bg); color: var(--oai-color-primary); font-size: 14px; line-height: 20px; font-weight: var(--oai-font-weight-medium); }
   .selected .num { background: var(--oai-color-fg); color: var(--oai-color-on-dark); }
   .text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .label { font-size: 16px; line-height: 24px; font-weight: var(--oai-font-weight-medium); color: var(--oai-color-primary); }

@@ -16,9 +16,9 @@
 
 <style>
   .oai-summary-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 20px; border-radius: 12px; border: 1px solid transparent;
-    background: var(--oai-proposed-chip-selected); text-align: left; text-decoration: none; font: inherit; }
+    background: var(--oai-color-selected); text-align: left; text-decoration: none; font: inherit; }
   .interactive { cursor: pointer; }
-  .interactive:hover { background: var(--oai-proposed-tile-hover); }
+  .interactive:hover { background: var(--oai-color-tile-hover); }
   .selected, .interactive:focus-visible { border-color: var(--oai-color-border-strong); outline: none; }
   .value { font-size: var(--oai-font-size-5xl); line-height: 72px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
   .label { font-size: var(--oai-font-size-base); line-height: 19px; font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg-alt); }
