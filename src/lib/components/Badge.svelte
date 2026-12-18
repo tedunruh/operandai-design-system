@@ -37,10 +37,10 @@
   .large { height: 32px; padding: 6px 10px; gap: 8px; border-radius: 8px; border: 0;
     font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); }
 
-  .neutral { background: var(--oai-color-muted); color: var(--oai-color-fg); border-color: var(--oai-color-border-soft); }
+  .neutral { background: var(--oai-color-muted); color: var(--oai-color-fg); border-color: var(--oai-color-input-border); }
   .outline { background: var(--oai-color-bg); color: var(--oai-color-fg); border-color: var(--oai-color-input-border); }
   /* is-dark, not dark: .dark is the dark-mode switch in tokens.css. */
-  .is-dark { background: var(--oai-color-fg); color: var(--oai-color-on-dark); }
+  .is-dark { background: var(--oai-color-fg); color: var(--oai-color-fg-inverse); }
   .large.is-dark { background: color-mix(in srgb, var(--oai-color-fg) 60%, transparent); }
 
   .success { background: var(--oai-status-success-bg); color: var(--oai-status-success-fg); border-color: color-mix(in srgb, var(--oai-status-success-fg) 20%, transparent); }

@@ -29,10 +29,10 @@
     transition: background-color 120ms ease;
   }
   .circle { border-radius: 999px; }
-  .outline { background: var(--oai-color-bg); border-color: var(--oai-color-border-soft); color: var(--oai-color-fg-alt); box-shadow: var(--oai-shadow-field); }
+  .outline { background: var(--oai-color-bg); border-color: var(--oai-color-input-border); color: var(--oai-color-fg-alt); box-shadow: var(--oai-shadow-field); }
   .outline:hover:not(:disabled) { background: var(--oai-color-hover-subtle); }
   /* is-dark, not dark: .dark is the dark-mode switch in tokens.css. */
-  .is-dark { background: var(--oai-color-fg); border-color: var(--oai-color-fg-inverse-border); color: var(--oai-color-on-dark); box-shadow: var(--oai-shadow-field); }
+  .is-dark { background: var(--oai-color-fg); border-color: var(--oai-color-border-on-dark); color: var(--oai-color-fg-inverse); box-shadow: var(--oai-shadow-field); }
   .ghost { background: transparent; color: var(--oai-color-fg-alt); }
   .ghost:hover:not(:disabled) { background: var(--oai-color-hover-subtle); }
   .oai-icon-button:disabled { opacity: 0.5; cursor: not-allowed; }

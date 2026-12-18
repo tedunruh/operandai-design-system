@@ -15,7 +15,7 @@
 
 <style>
   .oai-switch { position: relative; width: 60px; height: 36px; padding: 0; flex: none; cursor: pointer; border-radius: 999px;
-    background: var(--oai-color-track); border: 1px solid var(--oai-color-border-ghost); box-shadow: inset 0 1px 0 0 #0000000a; transition: background-color 120ms ease; }
+    background: var(--oai-color-muted-hover); border: 1px solid var(--oai-color-input-border); box-shadow: inset 0 1px 0 0 #0000000a; transition: background-color 120ms ease; }
   .on { background: var(--oai-color-fg); border-color: var(--oai-color-border-strong); }
   .thumb { position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 999px; background: var(--oai-color-bg);
     border: 1px solid var(--oai-color-border-strong); box-sizing: border-box; transition: transform 160ms ease; }

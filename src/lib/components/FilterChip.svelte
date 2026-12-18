@@ -17,9 +17,9 @@
   .oai-chip { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; white-space: nowrap;
     color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
   .sdefault { height: 29px; padding: 6px 12px; font-size: 14px; line-height: 17px; }
-  .s40 { height: 40px; padding: 0 16px; gap: 8px; font-size: 15px; line-height: 18px; }
-  .count { font-size: 12px; line-height: 14px; color: var(--oai-color-muted-fg); }
+  .s40 { height: 40px; padding: 0 16px; gap: 8px; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); }
+  .count { font-size: 12px; line-height: 14px; color: var(--oai-color-fg-muted); }
   .oai-chip:hover:not(.selected) { background: var(--oai-color-hover-subtle); }
-  .selected { background: var(--oai-color-selected); color: var(--oai-color-primary); }
-  .selected .count { color: var(--oai-color-primary); opacity: 0.7; }
+  .selected { background: var(--oai-color-selected); color: var(--oai-color-fg); }
+  .selected .count { color: var(--oai-color-fg); opacity: 0.7; }
 </style>

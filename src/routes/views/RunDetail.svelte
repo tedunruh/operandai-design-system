@@ -121,9 +121,9 @@
   .steps { display: flex; flex-direction: column; gap: 24px; }
   .facts { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .block { display: flex; flex-direction: column; gap: 8px; }
-  .section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }
+  .section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-fg-muted); }
   .text { margin: 16px 0; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
-  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-border-soft); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
+  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-input-border); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
   .j-key { color: var(--oai-color-code-key); }
   .j-string { color: var(--oai-color-code-string); }
   .j-number { color: var(--oai-color-code-number); }

@@ -62,11 +62,11 @@
 
 <style>
   .oai-search-dialog { width: 640px; max-width: calc(100vw - 32px); max-height: min(667px, calc(100vh - 64px)); padding: 0; margin: 12vh auto auto;
-    background: var(--oai-color-bg); color: var(--oai-color-fg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); box-shadow: var(--oai-shadow-dialog);
+    background: var(--oai-color-bg); color: var(--oai-color-fg); border: 1px solid var(--oai-color-input-border); border-radius: var(--oai-radius-card); box-shadow: var(--oai-shadow-dialog);
     display: none; flex-direction: column; overflow: hidden; }
   .oai-search-dialog[open] { display: flex; }
   .oai-search-dialog::backdrop { background: color-mix(in srgb, var(--oai-color-fg) 24%, transparent); }
-  .search { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--oai-color-border-soft); color: var(--oai-color-fg-alt); }
+  .search { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--oai-color-input-border); color: var(--oai-color-fg-alt); }
   input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); color: var(--oai-color-fg); }
   input::placeholder { color: var(--oai-color-fg-alt); }
   footer { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
@@ -80,6 +80,6 @@
   .title { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-medium); }
   .sub { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
   .title, .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  footer { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--oai-color-border-soft); }
+  footer { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--oai-color-input-border); }
   .spacer { flex: 1; }
 </style>

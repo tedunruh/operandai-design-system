@@ -33,12 +33,12 @@
     background: color-mix(in srgb, var(--oai-color-agent-accent) 10%, transparent); border: 2px solid var(--oai-color-agent-accent); }
   .head { display: flex; flex-direction: column; gap: 2px; }
   .eyebrow { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-agent-accent); }
-  h3 { margin: 0; font-size: var(--oai-font-size-xl); line-height: 1.5; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
+  h3 { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .box { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: color-mix(in srgb, var(--oai-color-bg) 60%, transparent); }
   .score { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .problem { padding-bottom: 8px; align-self: flex-start; padding-top: 8px; }
   .conf { display: flex; flex-direction: column; }
   .k { font-size: var(--oai-font-size-11px); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-fg-alt); }
-  .v { font-size: var(--oai-font-size-3xl); line-height: var(--oai-font-line-height-3xl); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-primary); }
-  .text { font-size: var(--oai-font-size-13px); line-height: 1.5; color: var(--oai-color-primary); }
+  .v { font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-3xl); line-height: var(--oai-font-line-height-3xl); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
+  .text { font-size: var(--oai-font-size-13px); line-height: 1.5; color: var(--oai-color-fg); }
 </style>

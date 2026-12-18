@@ -16,7 +16,7 @@
         ],
         "$description": "Tailwind font-sans. Renders as SF Pro on Mac, Segoe UI on Windows."
       },
-      "display": {
+      "heading": {
         "$value": [
           "Lucida Grande",
           "Lucida Sans Unicode",
@@ -25,7 +25,7 @@
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Display type: sizes 36px and up (text-4xl, 5xl, 6xl), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans."
+        "$description": "Headings: every style from 20px up (20, 24, 30, 36 and 48px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans."
       },
       "mono": {
         "$value": [
@@ -52,10 +52,6 @@
       "semibold": {
         "$value": 600,
         "$description": ".font-semibold"
-      },
-      "bold": {
-        "$value": 700,
-        "$description": ".font-bold"
       }
     },
     "size": {
@@ -96,25 +92,9 @@
         "$value": "48px",
         "$description": ".text-5xl: 3rem"
       },
-      "6xl": {
-        "$value": "60px",
-        "$description": ".text-6xl: 3.75rem"
-      },
-      "9px": {
-        "$value": "9px",
-        "$description": "One-off .text-[9px] used in the app; no line-height set, inherits 1.5."
-      },
-      "10px": {
-        "$value": "10px",
-        "$description": "One-off .text-[10px]; inherits line-height 1.5."
-      },
       "11px": {
         "$value": "11px",
         "$description": "One-off .text-[11px]; inherits line-height 1.5."
-      },
-      "12px": {
-        "$value": "12px",
-        "$description": "One-off .text-[12px]; inherits line-height 1.5."
       },
       "13px": {
         "$value": "13px",
@@ -158,10 +138,6 @@
       "5xl": {
         "$value": "48px",
         "$description": ".text-5xl line-height: 3rem"
-      },
-      "6xl": {
-        "$value": "60px",
-        "$description": ".text-6xl line-height: 3.75rem"
       },
       "inherit": {
         "$value": "1.5",

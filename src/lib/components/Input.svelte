@@ -41,7 +41,7 @@
   .multi { height: auto; padding: 12px 13px; align-items: stretch; }
   textarea { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0; resize: none;
     font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
-  input::placeholder { color: var(--oai-color-placeholder); }
+  input::placeholder { color: var(--oai-color-fg-muted); }
   .invalid .field { border-color: var(--oai-color-destructive); }
   .error { margin: 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-status-danger-fg); }
   .disabled { opacity: 0.5; }

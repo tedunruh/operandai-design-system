@@ -20,7 +20,7 @@
 <style>
   .oai-human-chat { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .row { display: flex; align-items: center; justify-content: flex-end; gap: 14px; max-width: 100%; }
-  .bubble { padding: 8px 18px; border-radius: 8px; background: var(--oai-color-bg); color: var(--oai-color-primary);
+  .bubble { padding: 8px 18px; border-radius: 8px; background: var(--oai-color-bg); color: var(--oai-color-fg);
     font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); max-width: 560px; }
   .row :global(.oai-avatar) { background: var(--oai-color-muted-hover); }
   .time { padding: 0 48px; }

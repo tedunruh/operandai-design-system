@@ -26,5 +26,5 @@
   .keys { display: flex; gap: 4px; }
   kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 5px;
     background: var(--oai-color-bg); border: 1px solid var(--oai-color-border); box-shadow: var(--oai-shadow-control);
-    font-family: inherit; font-size: var(--oai-font-size-10px); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-placeholder); }
+    font-family: inherit; font-size: var(--oai-font-size-11px); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg-muted); }
 </style>

@@ -44,7 +44,7 @@
 </div>
 
 <style>
-  .oai-run-row { display: grid; align-items: center; column-gap: 36px; padding: 18px 24px; border-bottom: 1px solid var(--oai-color-border-soft); }
+  .oai-run-row { display: grid; align-items: center; column-gap: 36px; padding: 18px 24px; border-bottom: 1px solid var(--oai-color-input-border); }
   /* Hover: the same hover-subtle fill as Folder items and every other list row. */
   .oai-run-row:hover { background: var(--oai-color-hover-subtle); }
   .cell { min-width: 0; display: flex; align-items: center; }

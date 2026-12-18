@@ -46,16 +46,20 @@ Parts of this file are generated from the code (marked *generated*), so it stays
 - **Sidebar:** always dark, in both themes. It pins itself to light-mode values with `data-theme="light"`, which already *are* its dark look. Any subtree can do the same.
 - **Dark mode:** set `data-theme="dark"` (or class `.dark`) on `<html>`.
 - **Agent highlights** (things the agent surfaces for you): `color/agent-bg`, `agent-fg`, `agent-accent` (K2).
-- **Borders, lightest to darkest on the page:** `color/border` (near-black 10%), `border-soft` (#CBCBCB 70%), `border-ghost` (#CBCBCB 90%), `border-strong` (#222). Menus and dropdowns use `border-soft`.
+- **Borders, lightest to darkest on the page:** `color/border` (near-black 10%), `input-border` (near-black 17%), `input-border-hover` (40%), `border-strong` (#222). Menus, dropdowns, cards and ghost buttons use `input-border`.
+- **Grays are cool.** New grays come from the cool (zinc) family to fit the project's color motif. Text runs `fg`, `fg-alt`, `fg-subtle`, `fg-muted`, with `fg-inverse` on dark fills.
 - **Code and JSON:** mono font; keys `color/code-key`, strings `code-string`, numbers `code-number`; punctuation `color/fg`.
 
 ### Type
-- System sans (SF Pro on Mac) for everything up to 30px.
-- **Display type, 36px and up** (`text-4xl`, `5xl`, `6xl`, page titles, Summary tile numbers): `--oai-font-family-display`, Lucida Grande. **Regular weight only, never bold.**
-- Sizes and line heights are the Tailwind defaults (see the token tables).
+- **Two prefixes, by size.** 20px and up every style is a heading; 18px and below is text.
+  - **`heading/` (Lucida Grande, `--oai-font-family-heading`), regular weight only:** `heading/xl` 20px (Agent card headline, this guide's section headings), `heading/2xl` 24px (Composer question, panel task title, Summary section titles), `heading/3xl` 30px (Detail header, Agent card values, "Start a run"), `heading/4xl` 36px, `heading/5xl` 48px (Collection page titles, Summary tile numbers).
+  - **`text-` (system sans, SF Pro on Mac):** everything 18px and below.
+- **Weights for `text-`:** **normal** for body text; **medium** for controls such as buttons, menu items, tabs and form labels; **semibold** for section labels, headings and names. No bold: symbols such as the • between meta items, step status marks and avatar initials use semibold. Headings and code are regular only.
+- **The text styles (24 in Figma):** 11px medium and semibold; 12px (`xs`), 13px, 14px (`sm`), 16px (`base`) and 18px (`lg`) normal, medium and semibold; headings at 20, 24, 30, 36 and 48px; code at 12 and 13px. Nothing smaller than 11px. 11px and 13px are under review.
+- Sizes and line heights are the Tailwind defaults (see the token tables), plus 11px and 13px.
 
 ### Interaction
-- **Hover:** one fill everywhere on light surfaces, `color/hover-subtle` (Folder items, Tabs, Menu items, ghost buttons, search results, Run rows). Filled buttons darken instead; the Sidebar has its own `sidebar-hover`; the Summary tile uses `tile-hover`.
+- **Hover:** one fill everywhere on light surfaces, `color/hover-subtle` (Folder items, Tabs, Menu items, ghost buttons, search results, Run rows). Filled buttons darken instead; the Sidebar has its own `sidebar-hover`; the Summary tile uses `muted-hover`.
 - **Selected:** `color/selected` (active Folder item, chosen option in a Select). A selected Summary tile gets the strong border; tiles are single-select and clicking the selected one again clears it.
 - **Focus:** `shadow-focus` ring on every focusable control.
 - **Menus and selects:** Selects open the Dropdown menu (never the system menu), 4px below the field and the same width. Arrow keys move, Enter picks, Esc/Tab/click outside closes.
@@ -99,27 +103,20 @@ Whole screens built only from the library. They are the reference for how the pi
 |---|---|---|---|
 | `--oai-color-bg` | `#f6f5f3` | `#1d1d1d` | Page background behind cards: information and context. |
 | `--oai-color-canvas` | `#fafafa` | `#151515` | Card and panel surface (right panel, composer, sheets): where a person takes action. |
-| `--oai-color-fg` | `#171717` | `#e5e7eb` | Primary text and icons. Also the fill of the dark Primary button. |
+| `--oai-color-fg` | `#18181b` | `#e5e7eb` | Primary text and icons. Also the fill of the dark Primary button, table headers and selected chips. |
 | `--oai-color-fg-alt` | `#525252` | `#a3aab8` | Secondary text: descriptions, meta, timestamps. |
-| `--oai-color-fg-subtle` | `#17171799` | `#e5e7eb99` | Tertiary text, quieter than fg-alt. |
-| `--oai-color-muted` | `#f4f4f5` | `#3e3d3b` | Quiet fill: Secondary button, neutral badge, hover on outline controls. |
-| `--oai-color-muted-hover` | `#e4e4e7` | `#30302f` | Hover fill for muted and ghost controls. |
-| `--oai-color-muted-fg` | `#17171773` | `#e5e7eb80` | Low-emphasis text: step descriptions, durations, helper text. |
-| `--oai-color-placeholder` | `#17171766` | `#e5e7eb66` | Placeholder text in inputs and selects. |
-| `--oai-color-border` | `#18181b1a` | `#ffffff14` | Default hairline border and row dividers. |
-| `--oai-color-border-soft` | `#cbcbcbb2` | `#ffffff1a` | Soft border on cards, popovers, table rows and secondary buttons. |
-| `--oai-color-border-ghost` | `#cbcbcbe5` | `#ffffff1f` | Border on Ghost buttons. |
+| `--oai-color-fg-subtle` | `#18181b99` | `#e5e7eb99` | Tertiary text, quieter than fg-alt; card eyebrows (e.g. VERSION 1). |
+| `--oai-color-muted` | `#f4f4f5` | `#3e3d3b` | Quiet fill: Secondary button, neutral badge, hover on outline controls, numbered option circle in the Composer. |
+| `--oai-color-muted-hover` | `#e4e4e7` | `#30302f` | Hover fill for muted and ghost controls; Summary tile hover; track behind progress and time bars and the Switch. |
+| `--oai-color-fg-muted` | `#18181b73` | `#e5e7eb80` | Low-emphasis text: step descriptions, durations, helper text, input placeholders. |
+| `--oai-color-border` | `#18181b1a` | `#ffffff14` | Default hairline border and row dividers; Composer question sheet and option borders. |
 | `--oai-color-border-strong` | `#222222` | `#e5e7eb80` | Strong border: focus ring on tiles, default Secondary button. |
-| `--oai-color-border-on-dark` | `#f5f5f51a` | `#171e2b1a` | Hairline on dark surfaces. |
-| `--oai-color-input-border` | `#18181b2b` | `#ffffff24` | Input and select border, outline badge border. |
+| `--oai-color-border-on-dark` | `#f5f5f51a` | `#171e2b1a` | Hairline on dark surfaces and border on dark-filled controls (Dark icon button). |
+| `--oai-color-input-border` | `#18181b2b` | `#ffffff24` | Input and select border; cards, popovers, table rows, outline badge, secondary and ghost buttons. |
 | `--oai-color-input-border-hover` | `#18181b66` | `#ffffff47` | Input border on hover and focus. |
-| `--oai-color-fg-inverse-border` | `#f5f5f52b` | `#1d1d1d` | Border on dark-filled controls (Dark icon button). |
-| `--oai-color-primary` | `#18181b` | `#e5e7eb` | Primary emphasis for text on light surfaces (table headers, selected chips). |
-| `--oai-color-primary-fg` | `#ffffff` | `#2f2e2e` | Text on primary fills. |
-| `--oai-color-on-dark` | `#ffffff` | `#1d1d1d` | Text and icons on dark fills (Primary and Destructive buttons, dark badge). |
+| `--oai-color-fg-inverse` | `#ffffff` | `#18181b` | Text and icons on dark or primary fills (Primary and Destructive buttons, dark badge, tooltip). |
 | `--oai-color-destructive` | `#f43f5e` | `#f43f5e` | Destructive action fill and input error border. |
 | `--oai-color-destructive-hover` | `#e11d48` | `#fb7185` | Destructive action hover. |
-| `--oai-color-track` | `#18181b1a` | `#ffffff1a` | Track behind progress and time bars. |
 | `--oai-color-agent-bg` | `#e1f1f0` | `#0f2b29` | Agent surface: agent badge fill. Aqua = what the agent surfaces. |
 | `--oai-color-agent-fg` | `#147a73` | `#5eead4` | Agent text on agent-bg. |
 | `--oai-color-agent-accent` | `#169b92` | `#169b92` | Agent aqua accent: agent badge border (at 20%), initials avatar. |
@@ -131,10 +128,6 @@ Whole screens built only from the library. They are the reference for how the pi
 | `--oai-color-sidebar-muted-fg` | `#a1a1a6` | `#a1a1a6` | Placeholder and shortcut text on the sidebar. |
 | `--oai-color-selected` | `#cbcbcb4d` | `#ffffff1a` | Selected filter chip, active folder row, summary tile fill. |
 | `--oai-color-hover-subtle` | `#cbcbcb1a` | `#ffffff0d` | Folder row and chip hover. |
-| `--oai-color-tile-hover` | `#cbcbcb80` | `#ffffff26` | Summary tile hover. |
-| `--oai-color-sheet-border` | `#e7e7e3` | `#ffffff1a` | Composer question sheet and option borders. |
-| `--oai-color-option-number-bg` | `#f4f4f1` | `#3a3939` | Numbered option circle in the Composer. |
-| `--oai-color-eyebrow` | `#77766e` | `#a3aab8` | Eyebrow text on cards (e.g. VERSION 1). |
 | `--oai-color-code-key` | `#a63b0b` | `#f0a27a` | JSON keys in code and Step outputs. Hard-coded in Figma (Step output viewer), not a variable there yet. *(dark value provisional)* |
 | `--oai-color-code-string` | `#09664b` | `#6fd3ab` | String values in code and Step outputs. Hard-coded in Figma, not a variable there yet. *(dark value provisional)* |
 | `--oai-color-code-number` | `#651fff` | `#b39dff` | Numbers in code and Step outputs. Hard-coded in Figma, not a variable there yet. *(dark value provisional)* |
@@ -194,12 +187,11 @@ Whole screens built only from the library. They are the reference for how the pi
 | Variable | Value | Use |
 |---|---|---|
 | `--oai-font-family-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Tailwind font-sans. Renders as SF Pro on Mac, Segoe UI on Windows. |
-| `--oai-font-family-display` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Display type: sizes 36px and up (text-4xl, 5xl, 6xl), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
+| `--oai-font-family-heading` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Headings: every style from 20px up (20, 24, 30, 36 and 48px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
 | `--oai-font-family-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` | Tailwind font-mono. Figma uses IBM Plex Mono as a stand-in because SF Mono isn't available there. |
 | `--oai-font-weight-normal` | `400` | .font-normal |
 | `--oai-font-weight-medium` | `500` | .font-medium |
 | `--oai-font-weight-semibold` | `600` | .font-semibold |
-| `--oai-font-weight-bold` | `700` | .font-bold |
 
 ### Type: sizes and line heights
 
@@ -214,11 +206,7 @@ Whole screens built only from the library. They are the reference for how the pi
 | `--oai-font-size-3xl` | `30px` | .text-3xl: 1.875rem |
 | `--oai-font-size-4xl` | `36px` | .text-4xl: 2.25rem |
 | `--oai-font-size-5xl` | `48px` | .text-5xl: 3rem |
-| `--oai-font-size-6xl` | `60px` | .text-6xl: 3.75rem |
-| `--oai-font-size-9px` | `9px` | One-off .text-[9px] used in the app; no line-height set, inherits 1.5. |
-| `--oai-font-size-10px` | `10px` | One-off .text-[10px]; inherits line-height 1.5. |
 | `--oai-font-size-11px` | `11px` | One-off .text-[11px]; inherits line-height 1.5. |
-| `--oai-font-size-12px` | `12px` | One-off .text-[12px]; inherits line-height 1.5. |
 | `--oai-font-size-13px` | `13px` | One-off .text-[13px]; inherits line-height 1.5. Used for nav children and dense rows. |
 | `--oai-font-line-height-xs` | `16px` | .text-xs line-height: 1rem |
 | `--oai-font-line-height-sm` | `20px` | .text-sm line-height: 1.25rem |
@@ -229,7 +217,6 @@ Whole screens built only from the library. They are the reference for how the pi
 | `--oai-font-line-height-3xl` | `36px` | .text-3xl line-height: 2.25rem |
 | `--oai-font-line-height-4xl` | `40px` | .text-4xl line-height: 2.5rem |
 | `--oai-font-line-height-5xl` | `48px` | .text-5xl line-height: 3rem |
-| `--oai-font-line-height-6xl` | `60px` | .text-6xl line-height: 3.75rem |
 | `--oai-font-line-height-inherit` | `1.5` | html default; used by the one-off pixel sizes. |
 
 ### Shadows
@@ -312,7 +299,7 @@ Initials below 48px use the agent aqua (color/agent-accent).
 
 #### Tooltip
 
-Figma: Tooltip (106:880). Dark bubble (color/fg) with on-dark text, 10px/16px padding, 8px radius, arrow below.
+Figma: Tooltip (106:880). Dark bubble (color/fg) with fg-inverse text, 10px/16px padding, 8px radius, arrow below.
 Wraps its trigger and shows above it on hover and keyboard focus. Escape hides it.
 The text is also set as the trigger's accessible description.
 
@@ -697,7 +684,7 @@ Run and Task variants differ only in the chips passed in.
 #### TableHeader
 
 Figma: Header (313:4857). Column titles above Run rows / Collection lists.
-text-sm/semibold in color/primary, bottom border border-soft, 6px 24px padding, 36px column gap.
+text-sm/semibold in color/fg, bottom border input-border, 6px 24px padding, 36px column gap.
 Pass the same `columns` template you give RunRow so the columns line up.
 
 ```ts

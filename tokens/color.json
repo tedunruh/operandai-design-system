@@ -27,8 +27,8 @@
       }
     },
     "fg": {
-      "$value": "#171717",
-      "$description": "Primary text and icons. Also the fill of the dark Primary button.",
+      "$value": "#18181b",
+      "$description": "Primary text and icons. Also the fill of the dark Primary button, table headers and selected chips.",
       "$extensions": {
         "mode": {
           "dark": "#e5e7eb"
@@ -45,8 +45,8 @@
       }
     },
     "fg-subtle": {
-      "$value": "#17171799",
-      "$description": "Tertiary text, quieter than fg-alt.",
+      "$value": "#18181b99",
+      "$description": "Tertiary text, quieter than fg-alt; card eyebrows (e.g. VERSION 1).",
       "$extensions": {
         "mode": {
           "dark": "#e5e7eb99"
@@ -55,7 +55,7 @@
     },
     "muted": {
       "$value": "#f4f4f5",
-      "$description": "Quiet fill: Secondary button, neutral badge, hover on outline controls.",
+      "$description": "Quiet fill: Secondary button, neutral badge, hover on outline controls, numbered option circle in the Composer.",
       "$extensions": {
         "mode": {
           "dark": "#3e3d3b"
@@ -64,55 +64,28 @@
     },
     "muted-hover": {
       "$value": "#e4e4e7",
-      "$description": "Hover fill for muted and ghost controls.",
+      "$description": "Hover fill for muted and ghost controls; Summary tile hover; track behind progress and time bars and the Switch.",
       "$extensions": {
         "mode": {
           "dark": "#30302f"
         }
       }
     },
-    "muted-fg": {
-      "$value": "#17171773",
-      "$description": "Low-emphasis text: step descriptions, durations, helper text.",
+    "fg-muted": {
+      "$value": "#18181b73",
+      "$description": "Low-emphasis text: step descriptions, durations, helper text, input placeholders.",
       "$extensions": {
         "mode": {
           "dark": "#e5e7eb80"
         }
       }
     },
-    "placeholder": {
-      "$value": "#17171766",
-      "$description": "Placeholder text in inputs and selects.",
-      "$extensions": {
-        "mode": {
-          "dark": "#e5e7eb66"
-        }
-      }
-    },
     "border": {
       "$value": "#18181b1a",
-      "$description": "Default hairline border and row dividers.",
+      "$description": "Default hairline border and row dividers; Composer question sheet and option borders.",
       "$extensions": {
         "mode": {
           "dark": "#ffffff14"
-        }
-      }
-    },
-    "border-soft": {
-      "$value": "#cbcbcbb2",
-      "$description": "Soft border on cards, popovers, table rows and secondary buttons.",
-      "$extensions": {
-        "mode": {
-          "dark": "#ffffff1a"
-        }
-      }
-    },
-    "border-ghost": {
-      "$value": "#cbcbcbe5",
-      "$description": "Border on Ghost buttons.",
-      "$extensions": {
-        "mode": {
-          "dark": "#ffffff1f"
         }
       }
     },
@@ -127,7 +100,7 @@
     },
     "border-on-dark": {
       "$value": "#f5f5f51a",
-      "$description": "Hairline on dark surfaces.",
+      "$description": "Hairline on dark surfaces and border on dark-filled controls (Dark icon button).",
       "$extensions": {
         "mode": {
           "dark": "#171e2b1a"
@@ -136,7 +109,7 @@
     },
     "input-border": {
       "$value": "#18181b2b",
-      "$description": "Input and select border, outline badge border.",
+      "$description": "Input and select border; cards, popovers, table rows, outline badge, secondary and ghost buttons.",
       "$extensions": {
         "mode": {
           "dark": "#ffffff24"
@@ -152,39 +125,12 @@
         }
       }
     },
-    "fg-inverse-border": {
-      "$value": "#f5f5f52b",
-      "$description": "Border on dark-filled controls (Dark icon button).",
-      "$extensions": {
-        "mode": {
-          "dark": "#1d1d1d"
-        }
-      }
-    },
-    "primary": {
-      "$value": "#18181b",
-      "$description": "Primary emphasis for text on light surfaces (table headers, selected chips).",
-      "$extensions": {
-        "mode": {
-          "dark": "#e5e7eb"
-        }
-      }
-    },
-    "primary-fg": {
+    "fg-inverse": {
       "$value": "#ffffff",
-      "$description": "Text on primary fills.",
+      "$description": "Text and icons on dark or primary fills (Primary and Destructive buttons, dark badge, tooltip).",
       "$extensions": {
         "mode": {
-          "dark": "#2f2e2e"
-        }
-      }
-    },
-    "on-dark": {
-      "$value": "#ffffff",
-      "$description": "Text and icons on dark fills (Primary and Destructive buttons, dark badge).",
-      "$extensions": {
-        "mode": {
-          "dark": "#1d1d1d"
+          "dark": "#18181b"
         }
       }
     },
@@ -203,15 +149,6 @@
       "$extensions": {
         "mode": {
           "dark": "#fb7185"
-        }
-      }
-    },
-    "track": {
-      "$value": "#18181b1a",
-      "$description": "Track behind progress and time bars.",
-      "$extensions": {
-        "mode": {
-          "dark": "#ffffff1a"
         }
       }
     },
@@ -320,42 +257,6 @@
       "$extensions": {
         "mode": {
           "dark": "#ffffff0d"
-        }
-      }
-    },
-    "tile-hover": {
-      "$value": "#cbcbcb80",
-      "$description": "Summary tile hover.",
-      "$extensions": {
-        "mode": {
-          "dark": "#ffffff26"
-        }
-      }
-    },
-    "sheet-border": {
-      "$value": "#e7e7e3",
-      "$description": "Composer question sheet and option borders.",
-      "$extensions": {
-        "mode": {
-          "dark": "#ffffff1a"
-        }
-      }
-    },
-    "option-number-bg": {
-      "$value": "#f4f4f1",
-      "$description": "Numbered option circle in the Composer.",
-      "$extensions": {
-        "mode": {
-          "dark": "#3a3939"
-        }
-      }
-    },
-    "eyebrow": {
-      "$value": "#77766e",
-      "$description": "Eyebrow text on cards (e.g. VERSION 1).",
-      "$extensions": {
-        "mode": {
-          "dark": "#a3aab8"
         }
       }
     },

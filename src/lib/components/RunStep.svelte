@@ -61,8 +61,8 @@
   .status { display: flex; padding: 5px 0; flex: none; }
   .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .title-row { display: flex; align-items: center; gap: 12px; min-height: 24px; flex-wrap: wrap; }
-  .title { font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-primary); }
-  .sep { margin: 0 -6px; font-size: var(--oai-font-size-xs); font-weight: var(--oai-font-weight-bold); color: var(--oai-color-fg-alt); }
+  .title { font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); }
+  .sep { margin: 0 -6px; font-size: var(--oai-font-size-xs); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg-alt); }
   .note, .desc, .dur { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
   .current-tag { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); color: var(--tone); }
   .trail { display: flex; align-items: center; gap: 8px; flex: none; }

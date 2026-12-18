@@ -33,6 +33,6 @@
   .row :global(.oai-avatar) { background: var(--oai-color-muted-hover); }
   .message { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
   .name { font-size: var(--oai-font-size-13px); line-height: 1.5; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); }
-  .body { max-width: 556px; font-size: var(--oai-font-size-base); line-height: 1.6; color: var(--oai-color-primary); }
+  .body { max-width: 556px; font-size: var(--oai-font-size-base); line-height: 1.6; color: var(--oai-color-fg); }
   .foot { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0 48px; }
 </style>

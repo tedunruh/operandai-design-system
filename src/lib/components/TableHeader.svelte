@@ -1,6 +1,6 @@
 <!--
   Header — Figma: Header (313:4857). Column titles above Run rows / Collection lists.
-  text-sm/semibold in color/primary, bottom border border-soft, 6px 24px padding, 36px column gap.
+  text-sm/semibold in color/fg, bottom border input-border, 6px 24px padding, 36px column gap.
   Pass the same `columns` template you give RunRow so the columns line up.
 -->
 <script lang="ts">
@@ -13,6 +13,6 @@
 </div>
 
 <style>
-  .oai-table-header { display: grid; align-items: center; column-gap: 36px; padding: 6px 24px; min-height: 48px; border-bottom: 1px solid var(--oai-color-border-soft); }
-  span { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-primary); }
+  .oai-table-header { display: grid; align-items: center; column-gap: 36px; padding: 6px 24px; min-height: 48px; border-bottom: 1px solid var(--oai-color-input-border); }
+  span { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); }
 </style>

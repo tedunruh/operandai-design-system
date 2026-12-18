@@ -14,5 +14,5 @@
   .screen { height: 100vh; }
   /* Floats bottom right, clear of the page and panel controls. */
   .back { position: fixed; bottom: 20px; right: 24px; z-index: 30; padding: 0 14px; background: var(--oai-color-bg);
-    border: 1px solid var(--oai-color-border-soft); border-radius: 12px; box-shadow: var(--oai-shadow-popover); }
+    border: 1px solid var(--oai-color-input-border); border-radius: 12px; box-shadow: var(--oai-shadow-popover); }
 </style>

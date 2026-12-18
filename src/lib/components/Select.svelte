@@ -70,7 +70,7 @@
   .trigger { display: flex; align-items: center; gap: 8px; width: 100%; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 16px; cursor: pointer;
     font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); text-align: left; border-radius: inherit; }
   .value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .empty { color: var(--oai-color-placeholder); }
+  .empty { color: var(--oai-color-fg-muted); }
   .caret { display: flex; color: color-mix(in srgb, var(--oai-color-fg) 40%, transparent); transition: transform 150ms ease; }
   .open .caret { transform: rotate(180deg); }
   .trigger:disabled { cursor: not-allowed; }

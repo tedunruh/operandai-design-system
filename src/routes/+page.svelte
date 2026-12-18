@@ -20,14 +20,13 @@
   const all = tokens as Record<string, Tok>;
   // Color tokens grouped by what they are used for, lightest to darkest within each group.
   const colorGroups = [
-    { title: 'Surfaces', names: ['canvas', 'bg', 'muted', 'track'] },
-    { title: 'Text', names: ['fg', 'fg-alt', 'fg-subtle', 'muted-fg', 'placeholder', 'eyebrow', 'primary', 'primary-fg', 'on-dark'] },
-    { title: 'Borders', names: ['border', 'border-soft', 'border-ghost', 'border-strong', 'input-border', 'input-border-hover', 'border-on-dark', 'fg-inverse-border'] },
-    { title: 'Interaction states', names: ['muted-hover', 'hover-subtle', 'tile-hover', 'selected'] },
+    { title: 'Surfaces', names: ['canvas', 'bg', 'muted'] },
+    { title: 'Text', names: ['fg', 'fg-alt', 'fg-subtle', 'fg-muted', 'fg-inverse'] },
+    { title: 'Borders', names: ['border', 'input-border', 'input-border-hover', 'border-strong', 'border-on-dark'] },
+    { title: 'Interaction states', names: ['hover-subtle', 'muted-hover', 'selected'] },
     { title: 'Actions', names: ['destructive', 'destructive-hover'] },
     { title: 'Agent', names: ['agent-bg', 'agent-fg', 'agent-accent'] },
     { title: 'Sidebar', names: ['sidebar-bg', 'sidebar-hover', 'sidebar-active', 'sidebar-search-bg', 'sidebar-search-border', 'sidebar-muted-fg'] },
-    { title: 'Composer', names: ['sheet-border', 'option-number-bg'] },
     { title: 'Code', names: ['code-key', 'code-string', 'code-number'] }
   ].map((g) => ({ ...g, names: g.names.map((n) => 'color-' + n) }));
   const statusGroup = {
@@ -90,7 +89,23 @@
     { title: 'Time', points: ['12-hour clock with AM or PM: 2:50 PM, 9:05 AM.', 'No leading zero on the hour; always two digits for minutes.', 'Show the time zone (2:50 PM CST) only when people in different zones need to coordinate.'] },
     { title: 'Behavior', points: ['Always render dates in a <time datetime> element.', 'A relative time always offers the full date and time on hover or focus.', 'Order: month, day, year, with a comma after the day.'] }
   ];
-  const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
+  // The decided type set: one row per size, weights as columns (see DESIGN_SYSTEM.md, Type).
+  const W3 = ['normal', 'medium', 'semibold'];
+  const typeSet = [
+    { name: 'text-[11px]', size: '11px', lh: '1.5', w: ['medium', 'semibold'], use: 'Badges, counts, shortcut keys, small labels' },
+    { name: 'text-xs', size: 'xs', w: W3, use: 'Meta, helper text, table cells' },
+    { name: 'text-[13px]', size: '13px', lh: '1.5', w: W3, use: 'Sidebar, breadcrumbs, dense lists' },
+    { name: 'text-sm', size: 'sm', w: W3, use: 'Main UI text, buttons, tabs, form labels' },
+    { name: 'text-base', size: 'base', w: W3, use: 'Prominent labels, panel titles, card text' },
+    { name: 'text-lg', size: 'lg', w: W3, use: 'Section headings' },
+    { name: 'heading/xl', size: 'xl', fam: 'heading', w: ['normal'], use: 'Agent card headline' },
+    { name: 'heading/2xl', size: '2xl', fam: 'heading', w: ['normal'], use: 'Composer question, panel task title' },
+    { name: 'heading/3xl', size: '3xl', fam: 'heading', w: ['normal'], use: 'Detail header, Agent card values' },
+    { name: 'heading/4xl', size: '4xl', fam: 'heading', w: ['normal'], use: '36px titles' },
+    { name: 'heading/5xl', size: '5xl', fam: 'heading', w: ['normal'], use: 'Collection page titles, Summary tile numbers' },
+    { name: 'code/12', size: 'xs', lhTok: 'xs', fam: 'mono', w: ['normal'], use: 'Code and machine output' },
+    { name: 'code/13', size: '13px', lhTok: 'sm', fam: 'mono', w: ['normal'], use: 'Code and machine output' }
+  ];
 
   let dark = $state(false);
   $effect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; });
@@ -159,22 +174,77 @@
       { id: 'run-detail', label: 'Run detail', href: '/views/run' }
     ] }
   ];
-  const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
+  // One long page: the nav lists every section and its parts, and highlights where you are.
+  const spyIds = pages.flatMap((p) => [p.id, ...p.parts.filter((s) => !('href' in s && s.href)).map((s) => s.id)]);
+  const groupOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
   let page = $state('basics');
   let hash = $state('');
 
+  // Nav search: filters the nav as you type; Enter jumps to the first match, Esc clears, / focuses.
+  let q = $state('');
+  let searchEl: HTMLInputElement | undefined = $state();
+  const navItems = $derived.by(() => {
+    const n = q.trim().toLowerCase();
+    if (!n) return pages;
+    return pages.flatMap((p) => {
+      const hit = p.label.toLowerCase().includes(n);
+      const parts = hit ? p.parts : p.parts.filter((s) => s.label.toLowerCase().includes(n));
+      return hit || parts.length ? [{ ...p, parts }] : [];
+    });
+  });
+  const hrefOf = (item: { id: string; href?: string }) => ('href' in item && item.href ? base + item.href : '#' + item.id);
+  const searchKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') { q = ''; return; }
+    if (e.key !== 'Enter') return;
+    const first = navItems[0];
+    if (!first) return;
+    const target = q.trim() && first.parts.length && !first.label.toLowerCase().includes(q.trim().toLowerCase()) ? first.parts[0] : first;
+    e.preventDefault();
+    const href = hrefOf(target);
+    if (href.startsWith('#')) { location.hash = href; document.getElementById(target.id)?.scrollIntoView(); q = ''; searchEl?.blur(); }
+    else location.href = href;
+  };
   $effect(() => {
-    const go = async () => {
-      hash = location.hash.slice(1);
-      page = pageOf(hash);
-      await tick();
-      const part = hash && hash !== page ? document.getElementById(hash) : null;
-      if (part) part.scrollIntoView();
-      else window.scrollTo(0, 0);
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t?.isContentEditable)) { e.preventDefault(); searchEl?.focus(); }
     };
-    go();
-    window.addEventListener('hashchange', go);
-    return () => window.removeEventListener('hashchange', go);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  $effect(() => {
+    let raf = 0;
+    const spy = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        let cur = spyIds[0];
+        for (const id of spyIds) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 96) cur = id;
+        }
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = spyIds.at(-1) ?? cur;
+        hash = cur;
+        page = groupOf(cur);
+        tick().then(() => {
+          const side = document.querySelector('.side');
+          const link = side?.querySelector('a[aria-current="location"]') ?? side?.querySelector('a[aria-current="page"]');
+          if (!side || !link) return;
+          const r = link.getBoundingClientRect(), sr = side.getBoundingClientRect();
+          const topEdge = (side.querySelector('.side-top')?.getBoundingClientRect().bottom ?? sr.top) + 24;
+          if (r.top < topEdge) side.scrollTop -= topEdge - r.top;
+          else if (r.bottom > sr.bottom - 80) side.scrollTop += r.bottom - (sr.bottom - 80);
+        });
+      });
+    };
+    tick().then(() => {
+      const target = location.hash.slice(1);
+      if (target) document.getElementById(target)?.scrollIntoView();
+      spy();
+    });
+    window.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('hashchange', spy);
+    return () => { window.removeEventListener('scroll', spy); window.removeEventListener('hashchange', spy); };
   });
   const navTasks: { label: string; title: string; meta: string; dot: 'human-input' | 'running'; context: string[]; claim?: boolean }[] = [
     { label: 'Process Catalog', title: 'Review Process Catalog changes', meta: 'Nov 23', dot: 'human-input', context: ['UX session 1', 'Process Catalog'] },
@@ -182,23 +252,29 @@
     { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
     { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
   ];
-  const displaySizes = ['4xl', '5xl', '6xl'];
 </script>
 
 <div class="shell">
   <aside class="side" data-theme="light">
+    <div class="side-top">
     <a class="brand" href="#basics">
       <img src={logoMark} alt="" width="24" height="24" />
       <span><span class="brand-name">OPERANDAI</span><span class="brand-sub">Design system</span></span>
     </a>
-    <nav aria-label="Style guide">
+    <div class="nav-search">
+      <input bind:this={searchEl} bind:value={q} onkeydown={searchKey} type="search" placeholder="Jump to…" aria-label="Find a section" aria-controls="guide-nav" autocomplete="off" spellcheck="false" />
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    </div>
+    <nav aria-label="Style guide" id="guide-nav">
+      {#if !navItems.length}<p class="nav-empty">No sections match “{q}”.</p>{/if}
       <ul>
-        {#each pages as p}
+        {#each navItems as p (p.id)}
           <li>
-            <a href={'#' + p.id} aria-current={page === p.id ? 'page' : undefined}>{p.label}</a>
-            {#if p.parts.length && page === p.id}
+            <a href={'#' + p.id} aria-current={page === p.id ? 'page' : undefined} class="group">{p.label}</a>
+            {#if p.parts.length}
               <ul class="parts">
-                {#each p.parts as part}<li><a href={'href' in part && part.href ? base + part.href : '#' + part.id} aria-current={hash === part.id ? 'location' : undefined}>{part.label}</a></li>{/each}
+                {#each p.parts as part}<li><a href={hrefOf(part)} aria-current={hash === part.id ? 'location' : undefined}>{part.label}</a></li>{/each}
               </ul>
             {/if}
           </li>
@@ -213,7 +289,7 @@
   </aside>
 
   <main class="page">
-  <div id="basics" hidden={page !== 'basics'}>
+  <div id="basics">
   <h1>Basics</h1>
   <p class="lede">{keel.throughline}</p>
 
@@ -250,16 +326,35 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">System sans (SF Pro on Mac) up to 30px. Display type, 36px and up, is Lucida Grande (<code>--oai-font-family-display</code>), regular weight only, never bold. Sizes and line heights are the Tailwind defaults used in HIOps.</p>
-    {#each typeScale as s}
-      <div class="type-row">
-        <code>text-{s}</code><span class="mono">{all[`font-size-${s}`]?.light} / {all[`font-line-height-${s}`]?.light}</span>
-        <span style:font-size="var(--oai-font-size-{s})" style:line-height="var(--oai-font-line-height-{s})" style:font-weight={displaySizes.includes(s) ? 'var(--oai-font-weight-normal)' : '600'} style:font-family={displaySizes.includes(s) ? 'var(--oai-font-family-display)' : undefined} class="sample">Roles CRUD REST APIs</span>
+    <p class="note">Two prefixes, by size: <code>text-</code> for 18px and below, <code>heading/</code> for 20px and up. Code has its own mono styles. Nothing smaller than 11px.</p>
+
+    <h3 class="swatch-group" id="type-text">Text</h3>
+    <p class="note">System sans (SF Pro on Mac), 18px and below, in three weights: <b>normal</b> for body text, <b>medium</b> for controls such as buttons, tabs and form labels, <b>semibold</b> for section labels, headings and names. No bold; symbols such as the • separator use semibold. 11px and 13px are under review.</p>
+    <div class="type-set">
+      <span class="ts-h">Style</span><span class="ts-h">Size / line</span>{#each W3 as w}<span class="ts-h">{w}</span>{/each}
+      {#each typeSet.filter((t) => t.name.startsWith('text-')) as t}
+        <span><code>{t.name}</code><small>{t.use}</small></span>
+        <span class="mono">{all[`font-size-${t.size}`]?.light ?? t.size} / {t.lh ?? all[`font-line-height-${t.lhTok ?? t.size}`]?.light}</span>
+        {#each W3 as w}
+          {#if t.w.includes(w)}
+            <span class="sample" style:font-size="var(--oai-font-size-{t.size})" style:line-height={t.lh ?? `var(--oai-font-line-height-${t.lhTok ?? t.size})`} style:font-weight="var(--oai-font-weight-{w})">Aa</span>
+          {:else}<span class="ts-none">—</span>{/if}
+        {/each}
+      {/each}
+    </div>
+
+    {#each [['type-headings', 'Headings', 'heading/', 'Lucida Grande (<code>--oai-font-family-heading</code>), 20px and up, regular weight only. Lucida Grande is on every Mac; other systems fall back to Lucida Sans.'], ['type-code', 'Code', 'code/', 'Mono for code and machine output, regular weight only. Figma uses IBM Plex Mono in place of SF Mono.']] as [id, title, prefix, note]}
+      <h3 class="swatch-group" {id}>{title}</h3>
+      <p class="note">{@html note}</p>
+      <div class="type-set one">
+        <span class="ts-h">Style</span><span class="ts-h">Size / line</span><span class="ts-h">Sample</span>
+        {#each typeSet.filter((t) => t.name.startsWith(prefix)) as t}
+          <span><code>{t.name}</code><small>{t.use}</small></span>
+          <span class="mono">{all[`font-size-${t.size}`]?.light ?? t.size} / {t.lh ?? all[`font-line-height-${t.lhTok ?? t.size}`]?.light}</span>
+          <span class="sample" style:font-size="var(--oai-font-size-{t.size})" style:line-height={t.lh ?? `var(--oai-font-line-height-${t.lhTok ?? t.size})`} style:font-weight="var(--oai-font-weight-normal)" style:font-family="var(--oai-font-family-{t.fam})">{prefix === 'code/' ? 'verdict == reconsider' : 'Roles CRUD REST APIs'}</span>
+        {/each}
       </div>
     {/each}
-    <div class="type-row"><code>weights</code><span></span>
-      <span class="sample">{#each ['normal', 'medium', 'semibold', 'bold'] as w}<span style:font-weight="var(--oai-font-weight-{w})" style="margin-right:24px">{w}</span>{/each}</span>
-    </div>
   </section>
 
   <section id="spacing">
@@ -303,7 +398,7 @@
 
   </div>
 
-  <section id="actions" hidden={page !== 'actions'}>
+  <section id="actions">
     <h1>Actions</h1>
     <h2 id="button">Button</h2>
     <p class="note">For actions with a text label. Lead the person to the next step (Keel K5): each view, card or dialog has at most one Primary button.</p>
@@ -336,7 +431,7 @@
     </div>
   </section>
 
-  <section id="status" hidden={page !== 'status'}>
+  <section id="status">
     <h1>Status</h1>
     <h2 id="avatar">Avatar</h2>
     <p class="note">Shows who did something or who something belongs to. Always pass the person's name: it is the accessible name, and the initials come from it.</p>
@@ -419,7 +514,7 @@
     </div>
   </section>
 
-  <section id="forms" hidden={page !== 'forms'}>
+  <section id="forms">
     <h1>Forms</h1>
     <h2 id="input-select">Input &amp; select</h2>
     <div class="grid3">
@@ -474,7 +569,7 @@
     </div>
   </section>
 
-  <section id="nav" hidden={page !== 'nav'}>
+  <section id="nav">
     <h1>Navigation</h1>
     <h2 id="sidebar">Sidebar</h2>
     <p class="note">One sidebar. Use the panel button to collapse it; when collapsed, hover the logo to get the button back and expand it. Hover or tab to a task under Task Inbox to open its Nav popover.</p>
@@ -518,7 +613,7 @@
     </div>
   </section>
 
-  <section id="collections" hidden={page !== 'collections'}>
+  <section id="collections">
     <h1>Collections</h1>
     <h2 id="summary-tiles">Summary tiles</h2>
     <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Click a tile to filter by it; the selected one gets the strong border. Click it again to clear.</p>
@@ -557,7 +652,7 @@
     </div>
   </section>
 
-  <section id="detail" hidden={page !== 'detail'}>
+  <section id="detail">
     <h1>Detail</h1>
     <h2 id="detail-header">Detail header</h2>
     <DetailHeader title="UX session 1" description="PR Findings Loop Bitbucket · Started by Jeff">
@@ -638,7 +733,7 @@
     </div>
   </section>
 
-  <section id="chat" hidden={page !== 'chat'}>
+  <section id="chat">
     <h1>Chat</h1>
     <h2 id="ai-message">AI message</h2>
     <div class="chat-demo">
@@ -674,7 +769,7 @@
     </div>
   </section>
 
-  <section id="views" hidden={page !== 'views'}>
+  <section id="views">
     <h1>Page views</h1>
     <p class="note">Whole screens built only from the library. Each opens full screen as a working view; its back button returns here.</p>
     <ul class="view-list">
@@ -704,12 +799,26 @@
   /* Styled like the Sidebar component (733:13295): dark fill, light text, its hover and active fills. */
   .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
     padding: 32px 6px; border-right: 1px solid var(--oai-color-border); background: var(--oai-color-sidebar-bg); color: var(--oai-color-canvas); }
+  .side-top { position: sticky; top: -32px; z-index: 2; align-self: stretch; display: flex; flex-direction: column; gap: 24px;
+    margin: -32px -6px -12px; padding: 32px 6px 12px; background: var(--oai-color-sidebar-bg); }
+  .side-top::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
+    background: linear-gradient(var(--oai-color-sidebar-bg), transparent); }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--oai-color-canvas); text-decoration: none; }
   .brand img { display: block; flex: none; }
   .brand > span { display: flex; flex-direction: column; }
   .brand-name { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); letter-spacing: 0.08em; }
   .brand-sub { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-muted-hover); }
   .side nav { align-self: stretch; flex: 1; }
+  .nav-search { position: relative; align-self: stretch; }
+  .nav-search input { box-sizing: border-box; width: 100%; height: 36px; padding: 0 32px 0 12px; border: 1px solid var(--oai-color-border-on-dark); border-radius: var(--oai-radius-input);
+    background: var(--oai-color-sidebar-hover); color: var(--oai-color-canvas); font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); }
+  .nav-search input::placeholder { color: var(--oai-color-sidebar-muted-fg); }
+  .nav-search input:focus-visible { outline: 2px solid var(--oai-color-canvas); outline-offset: 1px; }
+  .nav-search input::-webkit-search-cancel-button { display: none; }
+  .nav-search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 0 6px; border: 1px solid var(--oai-color-border-on-dark); border-radius: 4px;
+    font: inherit; font-size: var(--oai-font-size-11px); line-height: 1.5; color: var(--oai-color-sidebar-muted-fg); pointer-events: none; }
+  .nav-search input:focus + kbd, .nav-search input:not(:placeholder-shown) + kbd { display: none; }
+  .nav-empty { margin: 0; padding: 8px 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-sidebar-muted-fg); }
   .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
   .side a:not(.brand) { display: block; padding: 8px 12px; border-radius: var(--oai-radius-input); color: var(--oai-color-canvas); font-size: var(--oai-font-size-sm); text-decoration: none; }
   .side a:not(.brand):hover { background: var(--oai-color-sidebar-hover); }
@@ -718,8 +827,9 @@
   .side .parts a { color: var(--oai-color-muted-hover); font-size: 13px; padding: 6px 12px; }
   .side .parts a[aria-current='location'] { color: var(--oai-color-canvas); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
+  .page [id] { scroll-margin-top: 24px; }
+  .page > section + section, .page > div[id] + section { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--oai-color-border); }
   .shell { background: var(--oai-color-bg); }
-  [hidden] { display: none !important; }
   .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
   .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-sidebar-muted-fg); }
   .theme-toggle .on { color: var(--oai-color-canvas); font-weight: var(--oai-font-weight-medium); }
@@ -735,14 +845,17 @@
     .shell { grid-template-columns: minmax(0, 1fr); }
     .side { position: static; height: auto; border-right: 0; padding: 16px; gap: 12px; }
     .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
+    .side .parts { display: none; }
+    .side-top { position: static; margin: 0; padding: 0; gap: 12px; }
+    .side-top::after { display: none; }
     .page { padding: 24px 16px 80px; }
   }
-  h1 { margin: 0; font-family: var(--oai-font-family-display); font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-normal); }
+  h1 { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-normal); }
   .lede { margin: 8px 0 0; max-width: 720px; color: var(--oai-color-fg-alt); }
   section { padding-top: 24px; scroll-margin-top: 16px; }
   h2[id] { scroll-margin-top: 24px; }
   section > h1 + h2, #basics > .lede + section > h2:first-child { margin-top: 16px; }
-  h2 { margin: 32px 0 12px; font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-semibold); }
+  h2 { margin: 32px 0 12px; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-normal); }
   h3 { margin: 6px 0 4px; font-size: var(--oai-font-size-base); }
   .note { margin: -4px 0 16px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   code, .mono { font-family: var(--oai-font-family-mono); font-size: 12px; }
@@ -756,7 +869,7 @@
   .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
   /* One fixed, full height for every panel and tab, tall enough for the Task form, so the panel never collapses. */
   .view-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
-  .view-list a { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--oai-radius-input); border: 1px solid var(--oai-color-border-soft); text-decoration: none; color: var(--oai-color-fg); }
+  .view-list a { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--oai-radius-input); border: 1px solid var(--oai-color-input-border); text-decoration: none; color: var(--oai-color-fg); }
   .view-list a:hover { background: var(--oai-color-hover-subtle); }
   .view-list a:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
   .view-name { font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-semibold); }
@@ -764,16 +877,16 @@
   .panel-col { margin-top: 16px; height: 1170px; }
   .plain-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .panel-block { display: flex; flex-direction: column; gap: 8px; }
-  .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }
+  .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-fg-muted); }
   .panel-section.pad { padding: 4px 8px; }
   /* Syntax colors from Figma's Step output viewer. */
   .j-key { color: var(--oai-color-code-key); }
   .j-string { color: var(--oai-color-code-string); }
   .j-number { color: var(--oai-color-code-number); }
-  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-border-soft); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
+  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-input-border); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
   .panel-text { margin: 16px 0; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
   .task-form { display: flex; flex-direction: column; gap: 12px; }
-  .form-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
+  .form-title { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-3xl); line-height: var(--oai-font-line-height-3xl); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .form-sub { margin: 0; font-size: var(--oai-font-size-13px); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg-alt); }
   .files { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
   .run-head { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; font-size: var(--oai-font-size-sm); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }
@@ -783,7 +896,7 @@
   /* The Composer sits at the bottom of a chat: keep its bottom edge still when the sheet opens or closes. */
   .composer-stage { justify-content: flex-end; min-height: 540px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .card { background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
+  .card { background: var(--oai-color-bg); border: 1px solid var(--oai-color-input-border); border-radius: var(--oai-radius-card); }
   .card { padding: 16px; }
   .card p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .pad { padding: 0 24px; }
@@ -798,14 +911,20 @@
     background-image: linear-gradient(45deg, #0000 0 0); }
   .swatch .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .swatch .desc { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); }
-  .type-row { display: grid; grid-template-columns: 120px 120px 1fr; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--oai-color-border); }
+  .type-set { display: grid; grid-template-columns: minmax(0, 2fr) 110px repeat(3, minmax(0, 1fr)); align-items: stretch; column-gap: 0; }
+  .type-set > span { display: flex; flex-direction: column; justify-content: center; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--oai-color-border); min-width: 0; }
+  .type-set small { display: block; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); }
+  .ts-h { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); text-transform: capitalize; }
+  .ts-none { color: var(--oai-color-fg-alt); }
+  .type-set.one { grid-template-columns: minmax(0, 2fr) 110px minmax(0, 3fr); }
+  .type-set .sample { white-space: nowrap; overflow: hidden; text-overflow: clip; }
   .sample { white-space: nowrap; overflow: hidden; }
   .space-scale { display: grid; grid-template-columns: max-content 48px 1fr; gap: 10px 16px; align-items: center; }
   .space-bar { display: block; height: 16px; background: var(--oai-color-agent-accent); border-radius: 2px; }
   .space-defaults { display: grid; grid-template-columns: 112px 1fr; gap: 12px 16px; align-items: center; }
   .space-demo { display: flex; }
   .space-box { display: inline-flex; background: var(--oai-color-agent-bg); border: 1px dashed var(--oai-color-agent-accent); border-radius: 4px; }
-  .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: 2px; }
+  .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-input-border); border-radius: 2px; }
   .space-defaults .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .space-defaults .desc { flex-basis: 100%; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .usage { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px 24px; align-items: center; margin-bottom: 24px; }
@@ -820,7 +939,7 @@
   .df-head { font-weight: var(--oai-font-weight-semibold); padding-bottom: 4px; border-bottom: 1px solid var(--oai-color-border); }
   .df-when { color: var(--oai-color-fg-alt); }
   @media (max-width: 800px) { .date-formats { grid-template-columns: minmax(0, 1fr); } .df-head { display: none; } }
-  .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); }
+  .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-input-border); }
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }
   .icon { display: flex; align-items: center; gap: 10px; padding: 8px; }

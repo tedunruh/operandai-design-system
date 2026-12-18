@@ -35,7 +35,7 @@
   .head { display: flex; align-items: center; gap: 8px; }
   .role { font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }
   .pool { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
-  .helper { margin: 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-muted-fg); }
+  .helper { margin: 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-muted); }
   dl { margin: 0; }
   .actor { width: 240px; flex: none; }
   .actor :global(label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

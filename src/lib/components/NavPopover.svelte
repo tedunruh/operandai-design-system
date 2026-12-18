@@ -30,7 +30,7 @@
 
 <style>
   .oai-nav-popover { display: flex; flex-direction: column; gap: 8px; width: 280px; padding: 12px; background: var(--oai-color-bg);
-    border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); box-shadow: var(--oai-shadow-popover); }
+    border: 1px solid var(--oai-color-input-border); border-radius: var(--oai-radius-card); box-shadow: var(--oai-shadow-popover); }
   p { margin: 0; }
   .title { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }
   .row { display: flex; align-items: center; gap: 8px; }

@@ -20,7 +20,7 @@
 
 <style>
   .oai-page-notification { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px;
-    background: var(--oai-color-sidebar-hover); border-bottom: 1.5px solid var(--oai-color-primary); }
+    background: var(--oai-color-sidebar-hover); border-bottom: 1.5px solid var(--oai-color-fg); }
   .info { border-bottom-color: var(--oai-status-info-fg); }
   .warning { border-bottom-color: var(--oai-status-warning-fg); }
   .danger { border-bottom-color: var(--oai-status-danger-fg); }

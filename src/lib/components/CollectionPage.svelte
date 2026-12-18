@@ -40,9 +40,9 @@
   .oai-collection-page { position: relative; display: flex; height: 100%; min-height: 0; background: var(--oai-color-bg); overflow: hidden; }
   .main { flex: 1; min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 24px; padding: 36px 64px; box-sizing: border-box; }
   .heading { display: flex; flex-direction: column; gap: 31px; }
-  h1 { margin: 0; font-family: var(--oai-font-family-display); font-size: var(--oai-font-size-5xl); line-height: 72px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
+  h1 { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-5xl); line-height: var(--oai-font-line-height-5xl); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .summary { display: flex; flex-direction: column; gap: 16px; }
-  .summary-title { display: flex; align-items: center; gap: 12px; margin: 0; font-size: var(--oai-font-size-2xl); line-height: 36px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
+  .summary-title { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-2xl); line-height: 36px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .summary-title img { flex: none; object-fit: contain; }
   .content { display: flex; flex-direction: column; gap: 16px; }
   .panel-toggle { position: absolute; top: 33px; right: 33px; }

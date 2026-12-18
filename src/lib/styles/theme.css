@@ -8,22 +8,15 @@
   --color-oai-fg-subtle: var(--oai-color-fg-subtle);
   --color-oai-muted: var(--oai-color-muted);
   --color-oai-muted-hover: var(--oai-color-muted-hover);
-  --color-oai-muted-fg: var(--oai-color-muted-fg);
-  --color-oai-placeholder: var(--oai-color-placeholder);
+  --color-oai-fg-muted: var(--oai-color-fg-muted);
   --color-oai-border: var(--oai-color-border);
-  --color-oai-border-soft: var(--oai-color-border-soft);
-  --color-oai-border-ghost: var(--oai-color-border-ghost);
   --color-oai-border-strong: var(--oai-color-border-strong);
   --color-oai-border-on-dark: var(--oai-color-border-on-dark);
   --color-oai-input-border: var(--oai-color-input-border);
   --color-oai-input-border-hover: var(--oai-color-input-border-hover);
-  --color-oai-fg-inverse-border: var(--oai-color-fg-inverse-border);
-  --color-oai-primary: var(--oai-color-primary);
-  --color-oai-primary-fg: var(--oai-color-primary-fg);
-  --color-oai-on-dark: var(--oai-color-on-dark);
+  --color-oai-fg-inverse: var(--oai-color-fg-inverse);
   --color-oai-destructive: var(--oai-color-destructive);
   --color-oai-destructive-hover: var(--oai-color-destructive-hover);
-  --color-oai-track: var(--oai-color-track);
   --color-oai-agent-bg: var(--oai-color-agent-bg);
   --color-oai-agent-fg: var(--oai-color-agent-fg);
   --color-oai-agent-accent: var(--oai-color-agent-accent);
@@ -35,10 +28,6 @@
   --color-oai-sidebar-muted-fg: var(--oai-color-sidebar-muted-fg);
   --color-oai-selected: var(--oai-color-selected);
   --color-oai-hover-subtle: var(--oai-color-hover-subtle);
-  --color-oai-tile-hover: var(--oai-color-tile-hover);
-  --color-oai-sheet-border: var(--oai-color-sheet-border);
-  --color-oai-option-number-bg: var(--oai-color-option-number-bg);
-  --color-oai-eyebrow: var(--oai-color-eyebrow);
   --color-oai-code-key: var(--oai-color-code-key);
   --color-oai-code-string: var(--oai-color-code-string);
   --color-oai-code-number: var(--oai-color-code-number);
@@ -91,6 +80,6 @@
   --spacing-oai-gap-columns: var(--oai-space-gap-columns);
   --spacing-oai-page: var(--oai-space-page);
   --font-oai-sans: var(--oai-font-family-sans);
-  --font-oai-display: var(--oai-font-family-display);
+  --font-oai-heading: var(--oai-font-family-heading);
   --font-oai-mono: var(--oai-font-family-mono);
 }
